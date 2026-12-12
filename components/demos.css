@@ -1,0 +1,705 @@
+/* Shared Demo & Form System (imported by interactive demos and BriefBuilder) */
+
+.demo-frame {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.demo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-100);
+  padding: var(--space-100) var(--space-200);
+  background-color: var(--color-surface-muted);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.demo-toolbar-dark {
+  background-color: var(--color-surface-dark);
+  border-bottom-color: var(--color-border-dark);
+  color: var(--color-text-inverse);
+}
+
+.demo-toolbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-100);
+}
+
+.demo-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-50);
+}
+
+.demo-dots span {
+  width: var(--space-75);
+  height: var(--space-75);
+  border-radius: var(--radius-full);
+  background-color: var(--color-border-strong);
+}
+
+.demo-toolbar-dark .demo-dots span {
+  background-color: var(--color-border-dark);
+}
+
+.demo-badge,
+.demo-badge-dark {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-50) var(--space-100);
+  border-radius: var(--radius-full);
+}
+
+.demo-badge {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.demo-badge-dark {
+  background-color: var(--color-brand-secondary);
+  border: 1px solid var(--color-border-dark);
+  color: var(--color-text-inverse-muted);
+}
+
+/* Form Field Primitives */
+
+.field-group {
+  display: grid;
+  gap: var(--space-75);
+  min-width: 0;
+}
+
+.field-label {
+  color: var(--color-text-primary);
+}
+
+.field-control {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--space-75) var(--space-100);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  transition:
+    border-color var(--duration-state) var(--ease-base),
+    background-color var(--duration-state) var(--ease-base);
+}
+
+.field-control:hover {
+  border-color: var(--color-brand-primary);
+}
+
+.field-control.is-invalid {
+  border-color: var(--color-error-border);
+  background-color: var(--color-error-surface);
+}
+
+.field-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.field-hint {
+  color: var(--color-text-muted);
+}
+
+.field-error {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-75);
+  color: var(--color-error);
+}
+
+.field-error .ph-icon {
+  margin-top: var(--space-25);
+}
+
+.demo-status-card {
+  padding: var(--space-200);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-success-border);
+  background-color: var(--color-success-surface);
+  color: var(--color-text-primary);
+  display: grid;
+  gap: var(--space-75);
+}
+
+.status-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-75);
+  color: var(--color-success);
+}
+
+/* Oak & Form Catalogue Demo */
+
+.catalogue-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.catalogue-media {
+  position: relative;
+  min-height: 320px;
+  aspect-ratio: 4 / 5;
+  background-color: var(--color-surface-warm);
+}
+
+.catalogue-media img {
+  object-fit: cover;
+}
+
+.media-pill {
+  position: absolute;
+  left: var(--space-200);
+  bottom: var(--space-200);
+  padding: var(--space-50) var(--space-100);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-panel);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.catalogue-controls {
+  padding: var(--space-300);
+  display: grid;
+  gap: var(--space-200);
+  align-content: start;
+}
+
+.catalogue-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-75);
+}
+
+.catalogue-tab {
+  min-height: 44px;
+  padding: var(--space-75) var(--space-100);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-state) var(--ease-base),
+    border-color var(--duration-state) var(--ease-base),
+    color var(--duration-state) var(--ease-base),
+    transform var(--duration-state) var(--ease-base);
+}
+
+.catalogue-tab:hover {
+  background-color: var(--color-state-hover);
+  border-color: var(--color-brand-primary);
+}
+
+.catalogue-tab:active {
+  transform: scale(0.98);
+}
+
+.catalogue-tab.is-selected {
+  background-color: var(--color-state-selected);
+  border-color: var(--color-brand-primary);
+  color: var(--color-brand-primary);
+}
+
+.catalogue-meta {
+  padding: var(--space-200);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  display: grid;
+  gap: var(--space-50);
+}
+
+.catalogue-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-100);
+}
+
+.catalogue-price-row strong {
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.catalogue-meta p {
+  color: var(--color-text-secondary);
+}
+
+.catalogue-stock {
+  color: var(--color-success);
+}
+
+.catalogue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-100);
+}
+
+/* Hearth Home Care Repair Demo */
+
+.repair-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.house-photo {
+  position: relative;
+  min-height: 300px;
+  background-color: var(--color-surface-accent);
+}
+
+.house-photo img {
+  object-fit: cover;
+}
+
+.repair-fields {
+  padding: var(--space-300);
+  display: grid;
+  align-content: center;
+}
+
+.repair-form,
+.repair-summary {
+  display: grid;
+  gap: var(--space-200);
+}
+
+.repair-kicker {
+  color: var(--color-brand-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-50);
+}
+
+.repair-submit {
+  justify-self: start;
+}
+
+.repair-summary-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-200);
+  padding: var(--space-200);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
+}
+
+.repair-summary-list dt {
+  color: var(--color-text-muted);
+}
+
+.repair-summary-list dd {
+  margin-top: var(--space-25);
+  color: var(--color-text-primary);
+}
+
+/* Patchdesk Issue Triage Demo */
+
+.issue-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+}
+
+.issue-list {
+  padding: var(--space-200);
+  background-color: var(--color-surface-accent);
+  border-right: 1px solid var(--color-border);
+  display: grid;
+  align-content: start;
+  gap: var(--space-100);
+}
+
+.issue-list-heading {
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-inline: var(--space-50);
+}
+
+.issue-item-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-200);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  display: grid;
+  gap: var(--space-75);
+  transition:
+    background-color var(--duration-state) var(--ease-base),
+    border-color var(--duration-state) var(--ease-base),
+    transform var(--duration-state) var(--ease-base);
+}
+
+.issue-item-btn:hover {
+  border-color: var(--color-brand-primary);
+  background-color: var(--color-state-hover);
+}
+
+.issue-item-btn:active {
+  transform: scale(0.99);
+}
+
+.issue-item-btn.is-selected {
+  border-color: var(--color-brand-primary);
+  background-color: var(--color-state-selected);
+}
+
+.issue-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-100);
+}
+
+.issue-id {
+  color: var(--color-brand-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.issue-pill {
+  padding: var(--space-25) var(--space-75);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  color: var(--color-text-secondary);
+}
+
+.issue-pill.is-routed {
+  border-color: var(--color-success-border);
+  background-color: var(--color-success-surface);
+  color: var(--color-success);
+}
+
+.issue-item-meta {
+  color: var(--color-text-muted);
+}
+
+.issue-details {
+  padding: var(--space-300);
+  display: grid;
+  gap: var(--space-200);
+  align-content: start;
+}
+
+.issue-details-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-100);
+  color: var(--color-text-muted);
+}
+
+.issue-dl {
+  display: grid;
+  gap: var(--space-200);
+}
+
+.issue-dl div {
+  padding-top: var(--space-100);
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  gap: var(--space-50);
+}
+
+.issue-dl dt {
+  color: var(--color-text-secondary);
+}
+
+.issue-dl dd {
+  color: var(--color-text-primary);
+}
+
+.issue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-200);
+  padding-top: var(--space-100);
+}
+
+.issue-actions p {
+  color: var(--color-text-muted);
+}
+
+/* Workflow Demo */
+
+.workflow-demo {
+  background-color: var(--color-surface-accent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-400);
+  display: grid;
+  gap: var(--space-300);
+  scroll-margin-top: var(--space-900);
+}
+
+.workflow-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-200);
+}
+
+.workflow-header h3 {
+  margin-top: var(--space-75);
+}
+
+.workflow-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-100);
+}
+
+.workflow-step-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-100);
+}
+
+.workflow-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-75);
+  min-height: 44px;
+  padding: var(--space-75) var(--space-200);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-state) var(--ease-base),
+    border-color var(--duration-state) var(--ease-base),
+    color var(--duration-state) var(--ease-base),
+    transform var(--duration-state) var(--ease-base);
+}
+
+.workflow-step-btn:hover {
+  border-color: var(--color-brand-primary);
+  background-color: var(--color-state-hover);
+}
+
+.workflow-step-btn:active {
+  transform: scale(0.98);
+}
+
+.workflow-step-btn.is-active {
+  background-color: var(--color-brand-primary);
+  border-color: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+}
+
+.step-number {
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+
+.workflow-connector {
+  color: var(--color-brand-primary);
+  display: inline-flex;
+}
+
+.connector-mobile {
+  display: none;
+}
+
+.workflow-panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-300);
+  display: grid;
+  gap: var(--space-200);
+}
+
+.workflow-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-100);
+  color: var(--color-text-muted);
+}
+
+.workflow-stage-badge {
+  padding: var(--space-50) var(--space-100);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-accent);
+  color: var(--color-brand-primary);
+}
+
+.workflow-quote {
+  color: var(--color-text-primary);
+}
+
+.workflow-detail {
+  color: var(--color-text-secondary);
+  max-width: 64ch;
+}
+
+.workflow-tags {
+  list-style: none;
+  padding: var(--space-0);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-75);
+}
+
+.workflow-tag {
+  padding: var(--space-50) var(--space-100);
+  border-radius: var(--radius-default);
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+
+.workflow-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-200);
+  padding-top: var(--space-100);
+  border-top: 1px solid var(--color-border);
+}
+
+.workflow-approved-note {
+  color: var(--color-success);
+}
+
+/* Brief Builder Form */
+
+.brief-builder {
+  padding: var(--space-300);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  display: grid;
+  gap: var(--space-200);
+}
+
+.brief-builder-head {
+  display: grid;
+  gap: var(--space-50);
+}
+
+.brief-builder-head p {
+  color: var(--color-text-secondary);
+}
+
+.brief-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-200);
+}
+
+.brief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-100);
+}
+
+@media (max-width: 768px) {
+  .catalogue-body,
+  .repair-layout,
+  .issue-workbench,
+  .brief-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .catalogue-media {
+    min-height: 220px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .house-photo {
+    min-height: 220px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .issue-list {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .workflow-demo {
+    padding: var(--space-300);
+  }
+
+  .workflow-steps {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .workflow-step-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .workflow-step-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .workflow-connector {
+    justify-content: center;
+  }
+
+  .connector-desktop {
+    display: none;
+  }
+
+  .connector-mobile {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .catalogue-tabs,
+  .repair-summary-list {
+    grid-template-columns: 1fr;
+  }
+
+  .catalogue-controls,
+  .repair-fields,
+  .issue-details,
+  .workflow-demo,
+  .workflow-panel,
+  .brief-builder {
+    padding: var(--space-200);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalogue-tab:active,
+  .issue-item-btn:active,
+  .workflow-step-btn:active {
+    transform: none;
+  }
+}

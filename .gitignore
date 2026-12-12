@@ -1,5 +1,17 @@
+# Dependencies
 node_modules/
-.next/
-*.tsbuildinfo
-.env*.local
 
+# Next.js build & cache output
+.next/
+.next-*/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local environment files
+.env
+.env.local
+.env.*.local
+.env*.local

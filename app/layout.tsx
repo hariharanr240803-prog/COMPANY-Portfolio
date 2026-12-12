@@ -1,20 +1,28 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { company } from "../lib/company";
-import { pageMetadata } from "../lib/seo";
+import { pageMetadata, parsedSiteUrl } from "../lib/seo";
 import "./globals.css";
 
+const defaultTitle = `Business websites and workflow automation | ${company.name}`;
+const defaultDescription =
+  "A software studio of four building responsive business websites and scoping workflow automation, custom AI agents and security reviews.";
+
 export const metadata: Metadata = {
-  ...pageMetadata("/", "Business Websites & Workflow Automation | " + company.name,
-    "A four-person software studio building mobile-friendly business websites and scoping workflow automation, custom AI agents and defensive security reviews."),
-  title: { default: "Business Websites & Workflow Automation | " + company.name, template: "%s | " + company.name },
+  ...(parsedSiteUrl ? { metadataBase: parsedSiteUrl } : {}),
+  ...pageMetadata("/", defaultTitle, defaultDescription),
+  title: {
+    default: defaultTitle,
+    template: `%s | ${company.name}`,
+  },
 };
+
 export default function Layout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={GeistSans.className}>
-      <body>{children}</body>
+    <html lang="en" className={GeistSans.variable}>
+      <body className={GeistSans.className}>{children}</body>
     </html>
   );
 }

@@ -25,11 +25,15 @@ Paths are relative to this project root.
 | Homepage and section copy | `app/page.tsx` renders `/`. Homepage-specific styles are in `app/homepage.css`. |
 | Header and mobile menu | `components/Header.tsx` exports `Header` and `Brand`. The homepage passes the `homepage` prop. |
 | Hero | `app/page.tsx`, section `.opening`. Look for `.opening` and `.catalogue-feature` in `app/homepage.css`. |
-| Selected Work | `app/page.tsx`, section `#work`. Interactive previews use `components/HomepageDemos.tsx` and `components/ConceptDemos.tsx`. Layout uses `.software-studies` in `app/homepage.css`. The separate Work route is in `app/work/page.tsx`. |
-| Services | Homepage rows use the `services` array and `#services` in `app/page.tsx`, styled by `.services-ledger` in `app/homepage.css`. Service directory cards live in `components/ServiceDirectory.tsx` and `components/service-directory.css`. |
-| Animation | Secondary-page cover motion is in `app/studio-cover.css`. Earlier hero and reveal implementations live in `components/HomeMotion.tsx`, `components/RevealGroup.tsx`, `app/masthead.css` and `app/showcase.css`; the current homepage does not import them. |
-| Shared styles and configuration | `app/layout.tsx` imports `app/globals.css`. Company name, logo, domain, contacts, members and products live in `lib/company.ts`. |
-| Footer | Inline `<footer>` at the end of `app/page.tsx`, using `Brand` from `components/Header.tsx` and shared styles in `app/globals.css`. |
+| Tagline reveal | `components/TaglineReveal.tsx` implements the word-by-word `IntersectionObserver` reveal section styled by `.tagline-section` in `app/homepage.css`. |
+| Selected Work | `app/page.tsx`, section `#work`. Interactive previews use `components/HomepageDemos.tsx`, `components/ConceptDemos.tsx` and shared styles in `components/demos.css`. The separate Work route is in `app/work/page.tsx` with `app/work/work.css`. |
+| Services | Homepage service cards use the `services` array and `#services` in `app/page.tsx`, styled by `.services-grid` in `app/homepage.css`. Service directory cards live in `components/ServiceDirectory.tsx` and `components/service-directory.css`. |
+| Contact and brief builder | `lib/contact.ts` resolves the primary contact CTA. `components/BriefBuilder.tsx` handles inline-validated local brief generation in `#contact`. |
+| Motion and covers | Scroll reveals use `components/RevealSection.tsx` with tokens in `app/globals.css`. Secondary-page cover artwork is in `app/studio-cover.css`. |
+| Icons | Consistent Phosphor SVG icons live in `components/Icons.tsx`. |
+| Shared styles, SEO and config | `app/layout.tsx` imports `app/globals.css`. `lib/seo.ts` validates `SITE_URL`/`company.domain` safely. Company details live in `lib/company.ts`. |
+| Legal and error pages | Custom 404 is `app/not-found.tsx`. Legal routes live in `app/privacy/page.tsx` and `app/terms/page.tsx`. Branded icons and OG images are in `app/icon.svg`, `app/apple-icon.tsx` and `app/opengraph-image.tsx`. |
+| Footer | Shared `components/Footer.tsx` used across all routes, styled by `.site-footer` in `app/globals.css`. |
 
 ## Editing and local preview
 
