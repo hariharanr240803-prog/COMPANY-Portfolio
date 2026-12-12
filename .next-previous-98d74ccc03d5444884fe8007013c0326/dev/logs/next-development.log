@@ -1,0 +1,30 @@
+{"timestamp":"00:00:01.811","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:01.813","source":"Server","level":"LOG","message":"✓ Generated AGENTS.md for AI agents. Set `agentRules: false` in next.config to disable."}
+{"timestamp":"00:00:01.814","source":"Server","level":"LOG","message":"✓ Generated upgrade instructions in AGENTS.md. Set `experimental.agentUpgrade: false` in next.config to disable."}
+{"timestamp":"00:00:35.823","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:03:24.410","source":"Server","level":"LOG","message":"✓ Compiled in 23ms"}
+{"timestamp":"00:03:40.943","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:10:39.165","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:24:17.263","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:31:33.252","source":"Server","level":"LOG","message":"✓ Compiled in 56ms"}
+{"timestamp":"00:31:33.331","source":"Server","level":"ERROR","message":"⨯ TypeError: Cannot read properties of undefined (reading 'filter')"}
+{"timestamp":"00:31:33.353","source":"Server","level":"ERROR","message":"⨯ TypeError: Cannot read properties of undefined (reading 'filter')"}
+{"timestamp":"00:31:33.406","source":"Server","level":"ERROR","message":"⨯ TypeError: Cannot read properties of undefined (reading 'filter')"}
+{"timestamp":"00:31:33.473","source":"Browser","level":"ERROR","message":"Uncaught TypeError: Cannot read properties of undefined (reading 'filter')\n    at Home (app\\page.tsx:17:37)\n  15 |\n  16 | export default function Home() {\n> 17 |   const products = company.products.filter(({ name, audience, status }) =>\n     |                                     ^\n  18 |     name.trim() && audience.trim() && status.trim()\n  19 |   );\n  20 |   return <>"}
+{"timestamp":"00:31:33.474","source":"Server","level":"ERROR","message":"[browser] \"Uncaught TypeError: Cannot read properties of undefined (reading 'filter')\\n    at Home (app\\\\page.tsx:17:37)\\n  15 |\\n  16 | export default function Home() {\\n> 17 |   const products = company.products.filter(({ name, audience, status }) =>\\n     |                                     ^\\n  18 |     name.trim() && audience.trim() && status.trim()\\n  19 |   );\\n  20 |   return <>\""}
+{"timestamp":"00:31:35.452","source":"Server","level":"WARN","message":"⚠ Fast Refresh had to perform a full reload due to a runtime error."}
+{"timestamp":"00:31:35.454","source":"Server","level":"WARN","message":"⚠ Fast Refresh had to perform a full reload due to a runtime error."}
+{"timestamp":"00:31:35.456","source":"Server","level":"WARN","message":"⚠ Fast Refresh had to perform a full reload due to a runtime error."}
+{"timestamp":"00:31:35.607","source":"Server","level":"LOG","message":"✓ Compiled in 17ms"}
+{"timestamp":"00:31:35.943","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:31:36.124","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:31:36.125","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:31:37.903","source":"Server","level":"LOG","message":"✓ Compiled in 7ms"}
+{"timestamp":"00:31:40.212","source":"Server","level":"LOG","message":"✓ Compiled in 6ms"}
+{"timestamp":"00:32:11.438","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:32:19.121","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:32:57.074","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:44:21.705","source":"Server","level":"LOG","message":"✓ Compiled in 18ms"}
+{"timestamp":"00:44:56.534","source":"Server","level":"LOG","message":"✓ Compiled in 28ms"}
+{"timestamp":"00:45:38.112","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"01:04:44.732","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}

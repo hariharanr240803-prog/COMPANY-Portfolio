@@ -1,0 +1,23 @@
+/* A single sweep of folded blue planes introduces each secondary page. */
+.studio-cover { position:relative; isolation:isolate; overflow:hidden; }
+.studio-cover::before,.studio-cover::after { content:""; position:absolute; pointer-events:none; z-index:-1; inset:-60% -20% -80% 42%; transform:rotate(-29deg); }
+.studio-cover::before { background:linear-gradient(90deg,transparent 9%,#28467499 33%,#607eab80 35%,#152843 36%,transparent 63%,#6887b399 66%,transparent 74%); }
+.studio-cover::after { background:linear-gradient(90deg,transparent 40%,#a2bcca55 48%,#384e70 49%,transparent 67%); transform:rotate(19deg); opacity:.54; }
+.reading .reading-cover { background:#111d31; color:#eef3ff; padding:clamp(28px,5vw,68px); border-radius:7px; }
+.reading .reading-cover h1 { max-width:17ch; margin:0; font-size:clamp(36px,5vw,68px); line-height:1.03; text-wrap:balance; }
+.reading-cover .reading-intro { margin-top:20px; color:#dce7f6; font-size:clamp(16px,1.5vw,20px); max-width:53ch; }
+.reading-cover .reading-back { display:inline-block; color:#e2ebfa; margin-bottom:24px; }
+.reading-cover .reading-back:focus-visible { outline-color:white; }
+@media(prefers-reduced-motion:no-preference){
+ .studio-cover::before { animation:studio-fold 3.8s cubic-bezier(.18,.7,.22,1) both; }
+ .studio-cover::after { animation:studio-fold-back 3.4s cubic-bezier(.18,.7,.22,1) both; }
+ @keyframes studio-fold { from{ transform:translateX(16%) rotate(-21deg);opacity:.35 } to{ transform:rotate(-29deg);opacity:1 } }
+ @keyframes studio-fold-back { from{transform:translateX(-12%) rotate(9deg);opacity:.12} to{transform:rotate(19deg);opacity:.54} }
+}
+@media(max-width:700px){.studio-cover::before,.studio-cover::after { left:58%; }}
+.studio-cover::after { inset:0 -5% -8% 46%; background:url('/images/studio-fold.svg') center / 100% 100% no-repeat; transform:none; opacity:.62; }
+@media(prefers-reduced-motion:no-preference){
+ .studio-cover::after { animation:studio-contours 3.6s cubic-bezier(.2,.7,.25,1) both; }
+ @keyframes studio-contours { from{transform:translate(8%,9%) scale(1.08);opacity:.2}to{transform:none;opacity:.62} }
+}
+@media(max-width:700px){.studio-cover::after { left:60%; opacity:.32; }}

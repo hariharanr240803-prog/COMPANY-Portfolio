@@ -1,0 +1,11 @@
+.reading { max-width: 850px; min-height: 65vh; }
+.reading h1 { font-size: clamp(40px, 6vw, 76px); letter-spacing: -.055em; overflow-wrap: break-word; }
+.reading h2 { font-size: clamp(22px, 3vw, 30px); letter-spacing: -.035em; }
+.reading p { max-width: 67ch; }
+.reading-intro { font-size: clamp(18px, 2vw, 22px); }
+.reading-back { color: var(--blue); font-weight: 550; }
+.reading-list { list-style: none; margin: 36px 0 0; padding: 0; }
+.reading-list li, .reading-section { margin-top: 32px; }
+.reading-section p, .reading-list p { margin-top: 8px; }
+.reading-list a { color: var(--blue); }
+.reading-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 34px; }
