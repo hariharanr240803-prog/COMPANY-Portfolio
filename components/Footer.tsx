@@ -1,36 +1,57 @@
 import Link from "next/link";
-import { company } from "../lib/company";
+import { company, navigation } from "../lib/company";
+import { getContactChannels } from "../lib/contact";
+import { services } from "../lib/services";
 import { Brand } from "./Header";
 
-export default function Footer({ homepage = false }: { homepage?: boolean } = {}) {
-  const navLinks = [
-    { label: "Services", href: homepage ? "#services" : "/services" },
-    { label: "Work", href: homepage ? "#work" : "/work" },
-    { label: "Insights", href: "/insights" },
-    { label: "About", href: homepage ? "#about" : "/#about" },
-    { label: "Contact", href: homepage ? "#contact" : "/#contact" },
-  ];
-
+export default function Footer() {
+  const channels = getContactChannels();
   return (
     <footer className="site-footer">
-      <div className="wrap footer-inner">
-        <Brand />
-        <nav className="footer-nav" aria-label="Footer navigation">
-          {navLinks.map((item) => (
-            <Link key={item.label} className="footer-link body-5" href={item.href}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+      <div className="wrap">
+        <div className="footer-layout">
+          <div>
+            <Brand />
+            <p>
+              Software, AI assistants and workflow automation for small
+              businesses and growing teams.
+            </p>
+            <div className="footer-contact">
+              <Link href="/contact">Start a Project ↗</Link>
+              {channels.email && (
+                <a href={"mailto:" + channels.email}>{channels.email}</a>
+              )}
+              {channels.whatsapp && (
+                <a href={"https://wa.me/" + channels.whatsapp}>
+                  Contact on WhatsApp
+                </a>
+              )}
+            </div>
+          </div>
+          <nav aria-label="Explore the company">
+            <h2>Explore</h2>
+            {navigation.map((item) => (
+              <Link key={item.href} href={item.href}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <nav aria-label="Our services">
+            <h2>Services</h2>
+            {services.map((item) => (
+              <Link key={item.slug} href={"/services/" + item.slug}>
+                {item.title}
+              </Link>
+            ))}
+          </nav>
+        </div>
         <div className="footer-meta caption-2">
-          <p>{company.name} · Business websites, workflow automation and scoped security reviews.</p>
+          <p>
+            © {new Date().getFullYear()} {company.name}
+          </p>
           <div className="footer-legal">
-            <Link className="footer-link caption-1" href="/privacy">
-              Privacy policy
-            </Link>
-            <Link className="footer-link caption-1" href="/terms">
-              Terms of use
-            </Link>
+            <Link href="/privacy">Privacy Policy</Link>
+            <Link href="/terms">Terms and Conditions</Link>
           </div>
         </div>
       </div>

@@ -1,16 +1,12 @@
 Project brief
 
-Business name and website (if available):
+Full name:
+Email address:
+Business / company name:
+Service required:
+Estimated budget (INR):
+Project timeline:
+Project description:
 
-Country or time zone:
-
-Who will use the website or workflow?
-
-What are they trying to do?
-
-How does that task work today?
-
-What would a successful first version let them do?
-
-Relevant examples, content and dates:
-
+What does the process look like today?
+What should customers or staff be able to do after the first release?

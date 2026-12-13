@@ -1,22 +1,20 @@
 import type { MetadataRoute } from "next";
-import { sections, sectionNames } from "../lib/launch-content";
 import { parsedSiteUrl } from "../lib/seo";
-
+import { insights } from "../lib/launch-content";
+import { services } from "../lib/services";
+import { projects } from "../lib/projects";
+import { sectionNames } from "../lib/sections";
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!parsedSiteUrl) return [];
-
   const paths = [
     "/",
     "/work",
     "/privacy",
     "/terms",
-    ...sectionNames.flatMap((name) => [
-      "/" + name,
-      ...sections[name].pages.map(({ slug }) => "/" + name + "/" + slug),
-    ]),
+    ...sectionNames.map((name) => "/" + name),
+    ...services.map((item) => "/services/" + item.slug),
+    ...insights.map((item) => "/insights/" + item.slug),
+    ...projects.map((item) => "/work/" + item.slug),
   ];
-
-  return paths.map((path) => ({
-    url: new URL(path, parsedSiteUrl).href,
-  }));
+  return paths.map((path) => ({ url: new URL(path, parsedSiteUrl!).href }));
 }

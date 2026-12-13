@@ -1,0 +1,306 @@
+.sector-showcase {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #eaf1fa;
+  color: #172a42;
+}
+.sector-showcase::before,
+.sector-showcase::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  z-index: -1;
+}
+.sector-showcase::before {
+  width: 54vw;
+  height: 54vw;
+  right: -27vw;
+  top: -12vw;
+  background: #e0ebf8;
+}
+.sector-showcase::after {
+  width: 31vw;
+  height: 31vw;
+  right: -9vw;
+  top: 4%;
+  border: 1px solid #b6cee9;
+}
+.sector-inner {
+  width: min(88.4%, 1520px);
+  margin: auto;
+  padding: clamp(42px, 4vw, 72px) 0 clamp(40px, 3vw, 64px);
+}
+.sector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.sector-label {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: clamp(12px, 1.05vw, 18px);
+  line-height: 1.3;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #435e7f;
+}
+.sector-label::after {
+  content: "";
+  width: 88px;
+  height: 1px;
+  background: #7891ae;
+}
+.sector-header h2 {
+  color: #101f3e;
+  font-size: clamp(46px, 4.8vw, 86px);
+  line-height: 0.96;
+  font-weight: 620;
+  letter-spacing: -0.06em;
+  margin: 16px 0;
+}
+.sector-header em {
+  color: #4c7197;
+  font-style: normal;
+}
+.sector-lead {
+  font-size: clamp(16px, 1.45vw, 25px);
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  color: #43536b;
+}
+.sector-header > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sector-header > a:hover {
+  text-decoration: underline;
+}
+.sector-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.2vw, 24px);
+}
+.sector-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 18px;
+  border: 1px solid #d6e1ee;
+  overflow: hidden;
+  box-shadow: 0 8px 18px #23385808;
+  transition:
+    transform 0.4s var(--ease-base),
+    box-shadow 0.4s var(--ease-base);
+}
+.sector-picture {
+  position: relative;
+  height: clamp(108px, 7.7vw, 150px);
+  overflow: hidden;
+}
+.sector-picture img {
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-base);
+}
+.sector-card:nth-child(-n + 3) .sector-picture {
+  height: clamp(146px, 11.6vw, 230px);
+}
+.sector-caption {
+  position: relative;
+  flex: 1;
+  padding: 16px 45px 16px 20px;
+  background: white;
+}
+.sector-caption h3 {
+  font-size: clamp(16px, 1.2vw, 21px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-weight: 620;
+  color: #14223b;
+}
+.sector-caption p {
+  margin-top: 6px;
+  max-width: 23ch;
+  color: #536277;
+  font-size: clamp(14px, 1.05vw, 18px);
+  line-height: 1.34;
+}
+.sector-card:nth-child(-n + 3) h3 {
+  font-size: clamp(19px, 1.47vw, 26px);
+}
+.sector-icon {
+  position: absolute;
+  z-index: 1;
+  top: clamp(108px, 7.7vw, 150px);
+  left: 16px;
+  transform: translateY(-70%);
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  background: #edf5fc;
+  border: 3px solid white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #225982;
+}
+.sector-card:nth-child(-n + 3) .sector-icon {
+  top: clamp(146px, 11.6vw, 230px);
+}
+.sector-caption {
+  padding-top: 24px;
+}
+.sector-arrow {
+  position: absolute;
+  bottom: 17px;
+  right: 16px;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #152740;
+}
+.sector-arrow svg {
+  transition: transform 0.35s var(--ease-base);
+}
+.sector-feature {
+  grid-column: span 2;
+  justify-content: end;
+  min-height: 260px;
+}
+.sector-feature .sector-picture {
+  position: absolute;
+  inset: 0;
+  height: 100% !important;
+}
+.sector-card.sector-feature .sector-icon {
+  left: 24px;
+  top: 24px;
+  transform: none;
+  width: auto;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 30px;
+  gap: 9px;
+  color: #18324e;
+  font-size: 14px;
+  font-weight: 600;
+}
+.sector-feature .sector-caption {
+  flex: none;
+  width: 67%;
+  min-width: 270px;
+  border-radius: 0 48px 0 0;
+  padding: 18px 45px 18px 24px;
+}
+.sector-feature .sector-caption p {
+  max-width: 34ch;
+}
+.sector-feature .sector-caption h3 {
+  font-size: clamp(21px, 1.7vw, 30px);
+}
+.sector-card:focus-visible {
+  outline: 3px solid #24598d;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .sector-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px #23385816;
+  }
+  .sector-card:hover img {
+    transform: scale(1.035);
+  }
+  .sector-card:hover .sector-arrow svg {
+    transform: translateX(2px);
+  }
+}
+@media (max-width: 900px) {
+  .sector-inner {
+    width: 91%;
+  }
+  .sector-header {
+    display: block;
+  }
+  .sector-header > a {
+    margin-top: 10px;
+  }
+  .sector-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sector-feature {
+    min-height: 270px;
+  }
+  .sector-card:not(.sector-feature) .sector-picture {
+    height: 150px;
+  }
+  .sector-card:not(.sector-feature) .sector-icon {
+    top: 150px;
+  }
+}
+@media (max-width: 600px) {
+  .sector-header h2 {
+    font-size: clamp(31px, 9vw, 50px);
+  }
+  .sector-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .sector-feature {
+    grid-column: auto;
+    min-height: 270px;
+  }
+  .sector-feature .sector-caption {
+    width: 90%;
+    min-width: 0;
+  }
+  .sector-card:not(.sector-feature) .sector-picture {
+    height: auto;
+    aspect-ratio: 2.45;
+  }
+  .sector-card:not(.sector-feature) .sector-icon {
+    top: auto;
+    position: relative;
+    transform: none;
+    margin: -31px 0 -15px 0;
+  }
+  .sector-header {
+    margin-bottom: 18px;
+  }
+  .sector-caption h3 {
+    font-size: 20px;
+  }
+  .sector-caption p {
+    max-width: 32ch;
+  }
+  .sector-showcase::after {
+    width: 75vw;
+    height: 75vw;
+    top: 20px;
+    right: -35vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sector-card,
+  .sector-picture img,
+  .sector-arrow svg {
+    transition: none;
+  }
+  .sector-card:hover,
+  .sector-card:hover img,
+  .sector-card:hover .sector-arrow svg {
+    transform: none;
+  }
+}

@@ -23,29 +23,41 @@ export function parseSiteOrigin(rawValue?: string): URL | null {
   }
 }
 
-export const parsedSiteUrl = parseSiteOrigin(process.env.SITE_URL || company.domain);
+export const parsedSiteUrl = parseSiteOrigin(
+  process.env.SITE_URL || company.domain,
+);
 export const siteOrigin = parsedSiteUrl ? parsedSiteUrl.origin : "";
-export const isPreview = !parsedSiteUrl || localHosts.has(parsedSiteUrl.hostname);
+export const isPreview =
+  !parsedSiteUrl || localHosts.has(parsedSiteUrl.hostname);
 
-export function pageMetadata(path: string, title: string, description: string): Metadata {
-  const canonicalUrl = parsedSiteUrl ? new URL(path, parsedSiteUrl).href : undefined;
+export function pageMetadata(
+  path: string,
+  title: string,
+  description: string,
+  type: "article" | "website" = "website",
+): Metadata {
+  const canonicalUrl = parsedSiteUrl
+    ? new URL(path, parsedSiteUrl).href
+    : undefined;
 
   return {
     title,
     description,
     ...(canonicalUrl ? { alternates: { canonical: canonicalUrl } } : {}),
-    robots: isPreview ? { index: false, follow: true } : { index: true, follow: true },
+    robots: isPreview
+      ? { index: false, follow: true }
+      : { index: true, follow: true },
     openGraph: {
       title,
       description,
-      type: "website",
+      type,
       siteName: company.name,
       images: [
         {
           url: "/opengraph-image",
           width: 1200,
           height: 630,
-          alt: `${company.name}: Business websites and workflow automation`,
+          alt: `${company.name}: Software development, AI and automation`,
         },
       ],
       ...(canonicalUrl ? { url: canonicalUrl } : {}),

@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 const TAGLINE_LINES = [
-  "Clear websites and calm workflows",
-  "built for teams who still sort every request by hand.",
+  "Less time moving information.",
+  "More time moving your business forward.",
 ];
 
 export default function TaglineReveal() {
@@ -19,12 +19,14 @@ export default function TaglineReveal() {
       word,
       lineIndex,
       isLastInLine: wordIndex === line.split(" ").length - 1,
-    }))
+    })),
   );
 
   useEffect(() => {
     const total = flatWords.length;
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     if (prefersReduced || !("IntersectionObserver" in window)) {
       setMotionEnabled(false);
@@ -71,7 +73,7 @@ export default function TaglineReveal() {
       {
         threshold: 0.2,
         rootMargin: "0px 0px -18% 0px",
-      }
+      },
     );
 
     wordRefs.current.forEach((el) => {
@@ -91,7 +93,7 @@ export default function TaglineReveal() {
     <section className="tagline-section" aria-labelledby="tagline-heading">
       <div className="wrap">
         <div ref={containerRef} className="tagline-inner">
-          <p className="eyebrow caption-3 tagline-label">Why teams start small</p>
+          <p className="eyebrow caption-3 tagline-label">A useful first step</p>
           <h2 id="tagline-heading" className="tagline-statement heading-2">
             {TAGLINE_LINES.map((line, lineIdx) => {
               const words = line.split(" ");
@@ -100,7 +102,8 @@ export default function TaglineReveal() {
                   {words.map((word, wordIdx) => {
                     const currentIdx = runningIndex;
                     runningIndex += 1;
-                    const isActive = !motionEnabled || Boolean(activated[currentIdx]);
+                    const isActive =
+                      !motionEnabled || Boolean(activated[currentIdx]);
 
                     return (
                       <span key={`${lineIdx}-${wordIdx}`}>

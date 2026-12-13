@@ -1,76 +1,55 @@
-import Link from "next/link";
 import Footer from "../../components/Footer";
 import Header from "../../components/Header";
-import { ArrowLeftIcon } from "../../components/Icons";
-import { company } from "../../lib/company";
+import { PageIntro } from "../../components/PageIntro";
 import { pageMetadata } from "../../lib/seo";
-
+const description =
+  "Using the demonstrations, preparing a project brief and agreeing a project scope.";
 export const metadata = pageMetadata(
   "/terms",
-  "Terms of use",
-  `Terms of use and concept demonstration disclaimers for ${company.name}.`
+  "Terms and Conditions",
+  description,
 );
-
 export default function TermsPage() {
-  const contactText = company.email.trim() || "[Contact email to be added before launch]";
-
   return (
     <>
-      <a className="skip button-sm" href="#main">
+      <a href="#main" className="skip button-sm">
         Skip to content
       </a>
       <Header />
-      <main id="main" tabIndex={-1} className="wrap section">
-        <article style={{ maxWidth: 680, display: "grid", gap: "var(--space-400)" }}>
-          <div>
-            <Link className="text-link button-sm" href="/">
-              <ArrowLeftIcon size={16} />
-              <span>Back to homepage</span>
-            </Link>
-            <h1 className="heading-2" style={{ marginTop: "var(--space-200)" }}>
-              Terms of use
-            </h1>
-            <p className="caption-2" style={{ marginTop: "var(--space-100)", color: "var(--color-text-muted)" }}>
-              Status: Launch placeholder ready for final review by {company.name}.
-            </p>
-          </div>
-
-          <section style={{ display: "grid", gap: "var(--space-100)" }}>
-            <h2 className="heading-5">Website purpose and concept demonstrations</h2>
-            <p className="body-3" style={{ color: "var(--color-text-secondary)" }}>
-              Content on this website is provided by {company.name} for general informational
-              purposes. Interactive demonstrations labeled Oak &amp; Form, Hearth Home Care
-              and Patchdesk are illustrative concept interfaces using sample names, prices,
-              issue records and workflows.
+      <main id="main" tabIndex={-1} className="wrap company-main">
+        <PageIntro
+          label="Website information"
+          title="Terms and Conditions"
+          description={description}
+        />
+        <div className="article-body">
+          <section>
+            <h2>Concept demonstrations</h2>
+            <p>
+              Case studies labelled as concepts illustrate sample interfaces and
+              workflows. Their records, replies, permissions and booking
+              previews are illustrative. Preparing a sample enquiry does not
+              reserve a service or contact a customer.
             </p>
           </section>
-
-          <section style={{ display: "grid", gap: "var(--space-100)" }}>
-            <h2 className="heading-5">Project scope and deliverables</h2>
-            <p className="body-3" style={{ color: "var(--color-text-secondary)" }}>
-              Viewing this website or downloading a project brief does not form a client
-              contract. Every engagement begins with an agreed written scope covering
-              responsibilities, timeline, deliverables and access handover.
+          <section>
+            <h2>Project scope and handover</h2>
+            <p>
+              A brief starts a discussion. Deliverables, fees, timeline,
+              ownership, third-party licences, handover and support are agreed
+              separately in writing before work begins.
             </p>
           </section>
-
-          <section style={{ display: "grid", gap: "var(--space-100)" }}>
-            <h2 className="heading-5">Security review briefs</h2>
-            <p className="body-3" style={{ color: "var(--color-text-secondary)" }}>
-              Never send passwords, API keys or private credentials in an initial project
-              brief. Defensive security reviews are scoped only after written authorization
-              from the system owner.
+          <section>
+            <h2>Defensive security work</h2>
+            <p>
+              Assessment requires written authorisation from the system owner
+              and a defined scope. Keep passwords, access tokens and
+              confidential records out of demonstration fields and initial
+              briefs.
             </p>
           </section>
-
-          <section style={{ display: "grid", gap: "var(--space-100)" }}>
-            <h2 className="heading-5">Contact and governing law</h2>
-            <p className="body-3" style={{ color: "var(--color-text-secondary)" }}>
-              Questions about these terms may be sent to {contactText}. Governing
-              jurisdiction: [Jurisdiction placeholder].
-            </p>
-          </section>
-        </article>
+        </div>
       </main>
       <Footer />
     </>

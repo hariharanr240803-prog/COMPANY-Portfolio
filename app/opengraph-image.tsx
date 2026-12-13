@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { company } from "../lib/company";
 
-export const alt = `${company.name}: Business websites and workflow automation`;
+export const alt = `${company.name}: Software development, AI and automation`;
 export const size = {
   width: 1200,
   height: 630,
@@ -12,8 +12,18 @@ export const contentType = "image/png";
 
 export default async function OpenGraphImage() {
   const [geistSemiBold, geistRegular] = await Promise.all([
-    readFile(join(process.cwd(), "node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.ttf")),
-    readFile(join(process.cwd(), "node_modules/geist/dist/fonts/geist-sans/Geist-Regular.ttf")),
+    readFile(
+      join(
+        process.cwd(),
+        "node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.ttf",
+      ),
+    ),
+    readFile(
+      join(
+        process.cwd(),
+        "node_modules/geist/dist/fonts/geist-sans/Geist-Regular.ttf",
+      ),
+    ),
   ]);
 
   return new ImageResponse(
@@ -40,19 +50,35 @@ export default async function OpenGraphImage() {
           </span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 24, maxWidth: 880 }}>
-          <div style={{ fontSize: 64, lineHeight: 1.05, fontWeight: 600, color: "#ffffff" }}>
-            Websites and software that fit the way you work
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 24,
+            maxWidth: 880,
+          }}
+        >
+          <div
+            style={{
+              fontSize: 64,
+              lineHeight: 1.05,
+              fontWeight: 600,
+              color: "#ffffff",
+            }}
+          >
+            Smart Software. Intelligent Automation. Better Business.
           </div>
-          <div style={{ fontSize: 28, lineHeight: 1.4, fontWeight: 400, color: "#cdd9ea" }}>
-            Business websites, workflow automation, custom AI agents and scoped security reviews.
+          <div
+            style={{
+              fontSize: 28,
+              lineHeight: 1.4,
+              fontWeight: 400,
+              color: "#cdd9ea",
+            }}
+          >
+            Custom software, business websites and AI assistants for growing
+            companies.
           </div>
-        </div>
-
-        <div style={{ display: "flex", gap: 24, fontSize: 20, color: "#9fc0ef" }}>
-          <span>Team of four</span>
-          <span>·</span>
-          <span>India, US and remote time zones</span>
         </div>
       </div>
     ),
@@ -62,6 +88,6 @@ export default async function OpenGraphImage() {
         { name: "Geist", data: geistSemiBold, style: "normal", weight: 600 },
         { name: "Geist", data: geistRegular, style: "normal", weight: 400 },
       ],
-    }
+    },
   );
 }

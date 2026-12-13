@@ -1,243 +1,187 @@
 "use client";
+import { useEffect, useState, type FormEvent } from "react";
+import { company } from "../lib/company";
+import { getContactChannels } from "../lib/contact";
+import { services } from "../lib/services";
+import { CopyIcon, DownloadSimpleIcon } from "./Icons";
 
-import { useId, useState } from "react";
-import { CheckIcon, CopyIcon, DownloadSimpleIcon, WarningCircleIcon } from "./Icons";
-import "./demos.css";
-
-type BriefErrors = {
-  name?: string;
-  email?: string;
-  goal?: string;
-};
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-export default function BriefBuilder({ companyEmail }: { companyEmail?: string }) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [timezone, setTimezone] = useState("");
-  const [goal, setGoal] = useState("");
-  const [errors, setErrors] = useState<BriefErrors>({});
-  const [statusMessage, setStatusMessage] = useState("");
-
-  const nameId = useId();
-  const emailId = useId();
-  const timezoneId = useId();
-  const goalId = useId();
-  const nameErrId = useId();
-  const emailErrId = useId();
-  const goalErrId = useId();
-
-  const validate = (): BriefErrors => {
-    const next: BriefErrors = {};
-    if (!name.trim()) {
-      next.name = "Enter your name or business name.";
-    }
-    const cleanEmail = email.trim();
-    if (!cleanEmail) {
-      next.email = "Enter an email address for your brief header.";
-    } else if (!EMAIL_PATTERN.test(cleanEmail)) {
-      next.email = "Enter a valid email address, such as name@company.com.";
-    }
-    if (goal.trim().length < 15) {
-      next.goal = "Describe what a customer or teammate should be able to do (at least 15 characters).";
-    }
-    return next;
-  };
-
-  const buildBriefText = () => {
-    return [
-      "Project brief",
-      "",
-      `Name or business: ${name.trim()}`,
-      `Reply email: ${email.trim()}`,
-      `Country or time zone: ${timezone.trim() || "Not specified"}`,
-      "",
-      "What a customer or teammate should be able to do:",
-      goal.trim(),
-      "",
-      "Additional notes, links or target dates:",
-      "[Add any relevant links, examples or dates before sending]",
-      "",
-    ].join("\n");
-  };
-
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+const fields = [
+  "Full name",
+  "Email address",
+  "Business / company name",
+  "Service required",
+  "Estimated budget",
+  "Project timeline",
+  "Project description",
+];
+export default function BriefBuilder() {
+  const [message, setMessage] = useState("");
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const channels = getContactChannels();
+  async function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const validationErrors = validate();
-    setErrors(validationErrors);
-
-    if (Object.keys(validationErrors).length > 0) {
-      setStatusMessage("");
-      return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const brief = [
+      "Project brief",
+      ...fields.map(
+        (label) =>
+          label +
+          ": " +
+          (String(data.get(label) || "").trim() || "Not specified"),
+      ),
+    ].join("\n\n");
+    const button = (event.nativeEvent as SubmitEvent)
+      .submitter as HTMLButtonElement | null;
+    const action = button?.value;
+    if (action === "copy") {
+      try {
+        await navigator.clipboard.writeText(brief);
+        setMessage("Brief copied. You can paste it into a message.");
+      } catch {
+        setMessage(
+          "Clipboard access is unavailable. Download the brief to save a copy.",
+        );
+      }
+    } else if (action === "email") {
+      window.location.href =
+        "mailto:" +
+        channels.email +
+        "?subject=Project%20brief&body=" +
+        encodeURIComponent(brief);
+      setMessage("Finish sending the brief in your email app.");
+    } else if (action === "whatsapp") {
+      window.open(
+        "https://wa.me/" +
+          channels.whatsapp +
+          "?text=" +
+          encodeURIComponent(brief),
+        "_blank",
+        "noopener,noreferrer",
+      );
+      setMessage("Review and send the brief in WhatsApp.");
+    } else {
+      const url = URL.createObjectURL(
+        new Blob([brief], { type: "text/plain;charset=utf-8" }),
+      );
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "project-brief.txt";
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setMessage("Your brief is ready to download. Nothing has been sent.");
     }
-
-    const content = buildBriefText();
-    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "project-brief.txt";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-
-    setStatusMessage("Brief prepared and downloaded as project-brief.txt.");
-  };
-
-  const handleCopy = async () => {
-    const validationErrors = validate();
-    setErrors(validationErrors);
-    if (Object.keys(validationErrors).length > 0) {
-      setStatusMessage("");
-      return;
-    }
-
-    try {
-      await navigator.clipboard.writeText(buildBriefText());
-      setStatusMessage("Brief copied to your clipboard.");
-    } catch {
-      setStatusMessage("Could not copy automatically. Use Download filled brief instead.");
-    }
-  };
-
-  const clearFieldError = (field: keyof BriefErrors) => {
-    if (errors[field]) {
-      setErrors((prev) => ({ ...prev, [field]: undefined }));
-    }
-  };
-
-  const canSendEmail = Boolean(companyEmail && Object.keys(validate()).length === 0);
-
+  }
   return (
-    <form className="brief-builder" noValidate onSubmit={handleSubmit}>
-      <div className="brief-builder-head">
-        <h3 className="heading-6">Prepare your project brief</h3>
-        <p className="caption-2">
-          Formatted locally in your browser so you can save or copy a clean summary.
-        </p>
-      </div>
-
-      <div className="brief-grid">
-        <div className="field-group">
-          <label htmlFor={nameId} className="caption-3 field-label">
-            Name or business
+    <form
+      className="brief-builder"
+      onSubmit={prepare}
+      onChange={() => setMessage("")}
+    >
+      <p>
+        Prepare a brief to download or copy. Your details stay in this browser
+        until you choose to share them.
+      </p>
+      <noscript>
+        <a className="inline-action" href="/project-brief.txt" download>
+          Download a blank project brief
+        </a>
+      </noscript>
+      <fieldset disabled={!ready} className="brief-fields">
+        <legend className="visually-hidden">Project details</legend>
+        <div className="brief-grid">
+          <label>
+            Full name
+            <input
+              name={fields[0]}
+              autoComplete="name"
+              required
+              pattern=".*\S.*"
+              maxLength={100}
+            />
           </label>
-          <input
-            id={nameId}
-            className={`field-control body-3 ${errors.name ? "is-invalid" : ""}`}
-            type="text"
-            placeholder="e.g. Northside Repairs"
-            value={name}
-            aria-required="true"
-            aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? nameErrId : undefined}
-            onChange={(e) => {
-              setName(e.target.value);
-              clearFieldError("name");
-            }}
+          <label>
+            Email address
+            <input
+              type="email"
+              name={fields[1]}
+              autoComplete="email"
+              required
+              maxLength={254}
+            />
+          </label>
+          <label>
+            Business / company name (optional)
+            <input
+              name={fields[2]}
+              autoComplete="organization"
+              maxLength={160}
+            />
+          </label>
+          <label>
+            Service required
+            <select name={fields[3]} defaultValue="Not Sure Yet">
+              {services.map((service) => (
+                <option key={service.slug}>
+                  {service.enquiryLabel || service.title}
+                </option>
+              ))}
+              <option>Not Sure Yet</option>
+            </select>
+          </label>
+          <label>
+            Estimated budget (INR)
+            <select name={fields[4]}>
+              {company.budgets.map((budget) => (
+                <option key={budget}>{budget}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Project timeline (optional)
+            <input
+              name={fields[5]}
+              placeholder="Target date or time frame"
+              maxLength={100}
+            />
+          </label>
+        </div>
+        <label>
+          Project description
+          <textarea
+            name={fields[6]}
+            required
+            rows={4}
+            maxLength={3000}
+            placeholder="What would you like customers or your team to be able to do?"
+            onChange={(e) =>
+              e.target.setCustomValidity(
+                e.target.value.trim() ? "" : "Describe your project.",
+              )
+            }
           />
-          {errors.name && (
-            <p id={nameErrId} className="caption-3 field-error" role="alert">
-              <WarningCircleIcon size={15} />
-              <span>{errors.name}</span>
-            </p>
+        </label>
+        <div className="brief-actions">
+          <button className="btn-primary button-sm" value="download">
+            <DownloadSimpleIcon size={16} /> Download brief
+          </button>
+          <button className="btn-secondary button-sm" value="copy">
+            <CopyIcon size={16} /> Copy brief
+          </button>
+          {channels.email && (
+            <button className="btn-secondary button-sm" value="email">
+              Open email draft
+            </button>
+          )}
+          {channels.whatsapp && (
+            <button className="btn-secondary button-sm" value="whatsapp">
+              Open in WhatsApp
+            </button>
           )}
         </div>
-
-        <div className="field-group">
-          <label htmlFor={emailId} className="caption-3 field-label">
-            Your email address
-          </label>
-          <input
-            id={emailId}
-            className={`field-control body-3 ${errors.email ? "is-invalid" : ""}`}
-            type="email"
-            placeholder="name@company.com"
-            value={email}
-            aria-required="true"
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? emailErrId : undefined}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              clearFieldError("email");
-            }}
-          />
-          {errors.email && (
-            <p id={emailErrId} className="caption-3 field-error" role="alert">
-              <WarningCircleIcon size={15} />
-              <span>{errors.email}</span>
-            </p>
-          )}
-        </div>
-      </div>
-
-      <div className="field-group">
-        <label htmlFor={timezoneId} className="caption-3 field-label">
-          Country or time zone (optional)
-        </label>
-        <input
-          id={timezoneId}
-          className="field-control body-3"
-          type="text"
-          placeholder="e.g. India (IST) or US Central"
-          value={timezone}
-          onChange={(e) => setTimezone(e.target.value)}
-        />
-      </div>
-
-      <div className="field-group">
-        <label htmlFor={goalId} className="caption-3 field-label">
-          What should customers or your team be able to do?
-        </label>
-        <textarea
-          id={goalId}
-          className={`field-control field-textarea body-3 ${errors.goal ? "is-invalid" : ""}`}
-          rows={3}
-          placeholder="Describe today's bottleneck and what a successful first version would handle."
-          value={goal}
-          aria-required="true"
-          aria-invalid={Boolean(errors.goal)}
-          aria-describedby={errors.goal ? goalErrId : undefined}
-          onChange={(e) => {
-            setGoal(e.target.value);
-            clearFieldError("goal");
-          }}
-        />
-        {errors.goal && (
-          <p id={goalErrId} className="caption-3 field-error" role="alert">
-            <WarningCircleIcon size={15} />
-            <span>{errors.goal}</span>
-          </p>
-        )}
-      </div>
-
-      <div className="brief-actions">
-        <button type="submit" className="btn-secondary button-sm">
-          <DownloadSimpleIcon size={16} />
-          <span>Download filled brief</span>
-        </button>
-        <button type="button" className="btn-ghost button-sm" onClick={handleCopy}>
-          <CopyIcon size={16} />
-          <span>Copy brief text</span>
-        </button>
-        {canSendEmail && companyEmail && (
-          <a
-            className="btn-primary button-sm"
-            href={`mailto:${companyEmail}?subject=${encodeURIComponent(`Project brief from ${name.trim()}`)}&body=${encodeURIComponent(buildBriefText())}`}
-          >
-            <span>Open in email app</span>
-          </a>
-        )}
-      </div>
-
-      {statusMessage && (
-        <p className="demo-status-card caption-1 status-title" role="status" aria-live="polite">
-          <CheckIcon size={16} />
-          <span>{statusMessage}</span>
-        </p>
-      )}
+      </fieldset>
+      <p role="status">{message}</p>
     </form>
   );
 }

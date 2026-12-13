@@ -1,261 +1,250 @@
 "use client";
-
-import Image from "next/image";
-import { useId, useState } from "react";
-import house from "../public/images/home.jpg";
-import { ArrowRightIcon, CheckIcon, WarningCircleIcon } from "./Icons";
-import { reports } from "./IssuePreview";
+import { useState } from "react";
+import type { DemoKind } from "../lib/projects";
+import AssistantDemo from "./AssistantDemo";
+import { ArrowRightIcon, CheckIcon, GitBranchIcon } from "./Icons";
 import "./demos.css";
 
-export function IssueDemo() {
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const [routedIds, setRoutedIds] = useState<string[]>([]);
-  const report = reports[selectedIndex];
-  const isAssigned = routedIds.includes(report.id);
-
-  const toggleRoute = () => {
-    setRoutedIds((prev) =>
-      isAssigned ? prev.filter((id) => id !== report.id) : [...prev, report.id]
-    );
-  };
-
+const routes = {
+  "Workshop booking": {
+    queue: "Bookings",
+    draft: "Which dates and group size should we check?",
+  },
+  "Course materials": {
+    queue: "Learning support",
+    draft: "Which workshop pack do you need help with?",
+  },
+};
+function Workflow() {
+  const [topic, setTopic] = useState<keyof typeof routes>("Workshop booking");
+  const [stage, setStage] = useState(0);
+  const steps = [
+    "Submit enquiry",
+    "Capture details",
+    "Categorise request",
+    "Generate notification",
+    "Prepare follow-up",
+  ];
+  const result = [
+    "Choose a sample enquiry to begin.",
+    "Sample enquiry submitted through the website form.",
+    "A sample enquiry record now holds the topic and source.",
+    "Assigned to " + routes[topic].queue + " using the selected topic.",
+    "Local notification prepared for the " + routes[topic].queue + " queue.",
+    routes[topic].draft,
+  ];
   return (
-    <div className="demo-frame issue-demo">
-      <div className="demo-toolbar demo-toolbar-dark">
-        <div className="demo-toolbar-brand">
-          <span className="demo-dots" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-          <span className="title-4">Patchdesk</span>
-        </div>
-        <span className="demo-badge-dark caption-4">
-          Concept sample · {routedIds.length} of {reports.length} routed
-        </span>
+    <div className="workflow-demo">
+      <label>
+        Sample website enquiry
+        <select
+          value={topic}
+          onChange={(e) => {
+            setTopic(e.target.value as keyof typeof routes);
+            setStage(0);
+          }}
+        >
+          {Object.keys(routes).map((value) => (
+            <option key={value}>{value}</option>
+          ))}
+        </select>
+      </label>
+      <ol className="stage-list">
+        {steps.map((name, index) => (
+          <li data-done={index < stage} key={name}>
+            <span>{index < stage ? <CheckIcon size={13} /> : index + 1}</span>
+            {name}
+          </li>
+        ))}
+      </ol>
+      <div className="demo-output" role="status">
+        <b>{stage === 5 ? "Draft for review" : "Workflow status"}</b>
+        <p>{result[stage]}</p>
       </div>
-
-      <div className="issue-workbench">
-        <div className="issue-list" role="group" aria-label="Select a sample issue">
-          <p className="caption-3 issue-list-heading">Support inbox queue</p>
-          {reports.map((item, index) => {
-            const itemRouted = routedIds.includes(item.id);
-            const active = selectedIndex === index;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                className={`issue-item-btn ${active ? "is-selected" : ""}`}
-                aria-pressed={active}
-                onClick={() => setSelectedIndex(index)}
-              >
-                <span className="issue-item-top">
-                  <span className="caption-3 issue-id">{item.id}</span>
-                  <span className={`issue-pill caption-5 ${itemRouted ? "is-routed" : ""}`}>
-                    {itemRouted ? "Engineering" : "Inbox"}
-                  </span>
-                </span>
-                <span className="title-4 issue-item-title">{item.title}</span>
-                <span className="caption-5 issue-item-meta">
-                  {item.reportedOn} · {item.severity}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="issue-details" aria-live="polite">
-          <div className="issue-details-head">
-            <span className="caption-3 issue-id">{report.id}</span>
-            <span className="caption-4">{report.reportedOn}</span>
-          </div>
-          <h3 className="heading-5 issue-details-title">{report.title}</h3>
-
-          <dl className="issue-dl">
-            <div>
-              <dt className="caption-3">Steps to reproduce</dt>
-              <dd className="body-6">{report.steps}</dd>
-            </div>
-            <div>
-              <dt className="caption-3">Expected</dt>
-              <dd className="body-6">{report.expected}</dd>
-            </div>
-            <div>
-              <dt className="caption-3">Observed</dt>
-              <dd className="body-6">{report.observed}</dd>
-            </div>
-            <div>
-              <dt className="caption-3">Assigned queue</dt>
-              <dd className="body-4">
-                {isAssigned ? "Engineering triage queue" : "Support inbox"}
-              </dd>
-            </div>
-          </dl>
-
-          <div className="issue-actions">
-            <button
-              type="button"
-              className={isAssigned ? "btn-secondary button-sm" : "btn-primary button-sm"}
-              onClick={toggleRoute}
-            >
-              {isAssigned ? <CheckIcon size={16} /> : <ArrowRightIcon size={16} />}
-              <span>{isAssigned ? "Return to support inbox" : "Route to engineering"}</span>
-            </button>
-            <p className="caption-5">Sample issue data · Runs locally in your browser.</p>
-          </div>
-        </div>
-      </div>
+      <button
+        className="btn-primary button-sm"
+        onClick={() => setStage(stage === 5 ? 0 : stage + 1)}
+      >
+        {stage === 5 ? "Reset workflow" : steps[stage]}
+        <ArrowRightIcon size={16} />
+      </button>
     </div>
   );
 }
-
-export function RepairDemo() {
-  const [service, setService] = useState("Plumbing");
-  const [zip, setZip] = useState("");
-  const [zipError, setZipError] = useState("");
-  const [review, setReview] = useState(false);
-
-  const serviceId = useId();
-  const zipId = useId();
-  const zipHintId = useId();
-  const zipErrorId = useId();
-
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const cleaned = zip.trim();
-
-    if (!cleaned) {
-      setZipError("Enter a 5 digit sample US ZIP code to preview the summary.");
-      return;
-    }
-
-    if (!/^\d{5}$/.test(cleaned)) {
-      setZipError("Use 5 numbers for the sample US ZIP code, such as 78704.");
-      return;
-    }
-
-    setZipError("");
-    setReview(true);
-  };
-
+function Website() {
+  const [summary, setSummary] = useState("");
   return (
-    <div className="demo-frame repair-sample">
-      <div className="demo-toolbar">
-        <div className="demo-toolbar-brand">
-          <span className="demo-dots" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-          <span className="title-4">Hearth Home Care</span>
-        </div>
-        <span className="demo-badge caption-4">Concept sample · Home repairs</span>
+    <div className="website-demo">
+      <div className="mini-mast">
+        Learning studio <span>Group workshops</span>
       </div>
-
-      <div className="repair-layout">
-        <div className="house-photo">
-          <Image
-            src={house}
-            fill
-            alt="Exterior of a residential home used in the Hearth Home Care quote request concept"
-            sizes="(max-width: 768px) 92vw, 340px"
+      <div className="mini-hero">
+        <div>
+          <small>Professional development</small>
+          <h3>Make room for better work.</h3>
+          <p>
+            Practical, facilitator-led sessions for small teams, online or on
+            site.
+          </p>
+        </div>
+        <div className="paper-art" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+      </div>
+      <p className="mini-services">
+        <strong>Workshops</strong> · Team planning · Customer communication
+      </p>
+      <form
+        onChange={() => setSummary("")}
+        onSubmit={(e) => {
+          e.preventDefault();
+          const data = new FormData(e.currentTarget);
+          setSummary(
+            "Local enquiry preview · " +
+              data.get("topic") +
+              " for " +
+              data.get("size") +
+              " people.",
+          );
+        }}
+      >
+        <label>
+          Workshop
+          <select name="topic">
+            <option>Team planning</option>
+            <option>Customer communication</option>
+          </select>
+        </label>
+        <label>
+          Group size
+          <input
+            required
+            type="number"
+            name="size"
+            min="1"
+            max="500"
+            placeholder="e.g. 8"
           />
-          <span className="media-pill caption-4">Sample service area</span>
-        </div>
-
-        <div className="repair-fields">
-          {review ? (
-            <div className="repair-summary" role="status" aria-live="polite">
-              <span className="caption-3 status-title">
-                <CheckIcon size={15} />
-                <span>Sample request ready for dispatch</span>
-              </span>
-              <h3 className="heading-5">Request summary</h3>
-              <dl className="repair-summary-list">
-                <div>
-                  <dt className="caption-3">Repair type</dt>
-                  <dd className="body-2">{service}</dd>
-                </div>
-                <div>
-                  <dt className="caption-3">Sample ZIP code</dt>
-                  <dd className="body-2">{zip.trim()}</dd>
-                </div>
-              </dl>
-              <p className="body-6">
-                Next step: a dispatcher checks coverage for ZIP code {zip.trim()} before
-                quoting pricing or booking a visit.
-              </p>
-              <button
-                type="button"
-                className="btn-secondary button-sm"
-                onClick={() => setReview(false)}
-              >
-                Edit sample request
-              </button>
-            </div>
-          ) : (
-            <form className="repair-form" noValidate onSubmit={handleSubmit}>
+        </label>
+        <button className="btn-primary button-sm">Preview enquiry</button>
+      </form>
+      <p role="status">{summary}</p>
+    </div>
+  );
+}
+const permissions = {
+  Reviewer: [true, true, false],
+  Manager: [true, true, true],
+  Guest: [true, false, false],
+};
+function Access() {
+  const [role, setRole] = useState<keyof typeof permissions>("Reviewer");
+  return (
+    <div className="access-demo">
+      <label>
+        Preview role
+        <select
+          value={role}
+          onChange={(e) => setRole(e.target.value as keyof typeof permissions)}
+        >
+          {Object.keys(permissions).map((value) => (
+            <option key={value}>{value}</option>
+          ))}
+        </select>
+      </label>
+      <ul className="permission-list" aria-live="polite">
+        {["View sample record", "Add review notes", "Approve export"].map(
+          (action, i) => (
+            <li key={action}>
+              {action}
+              <span>{permissions[role][i] ? "Allowed" : "Restricted"}</span>
+            </li>
+          ),
+        )}
+      </ul>
+      <p className="demo-caption">
+        Illustrative role policy. A production system must enforce permissions
+        on the server.
+      </p>
+    </div>
+  );
+}
+function Board() {
+  const [states, setStates] = useState([0, 1]);
+  const stages = ["Received", "In review", "Ready for handover"];
+  return (
+    <div className="board-demo">
+      <ul className="permission-list">
+        {["Workshop planning request", "Course materials request"].map(
+          (title, index) => (
+            <li key={title}>
               <div>
-                <p className="caption-4 repair-kicker">United States quote preview</p>
-                <h3 className="heading-5">Request a repair quote</h3>
+                <b>{title}</b>
+                <p aria-live="polite">{stages[states[index]]}</p>
               </div>
-
-              <div className="field-group">
-                <label htmlFor={serviceId} className="caption-3 field-label">
-                  Service needed
-                </label>
-                <select
-                  id={serviceId}
-                  className="field-control body-3"
-                  value={service}
-                  onChange={(event) => setService(event.target.value)}
-                >
-                  <option value="Plumbing">Plumbing</option>
-                  <option value="Carpentry">Carpentry</option>
-                  <option value="General repair">General repair</option>
-                </select>
-              </div>
-
-              <div className="field-group">
-                <label htmlFor={zipId} className="caption-3 field-label">
-                  Sample ZIP code
-                </label>
-                <input
-                  id={zipId}
-                  className={`field-control body-3 ${zipError ? "is-invalid" : ""}`}
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={5}
-                  placeholder="78704"
-                  value={zip}
-                  aria-invalid={Boolean(zipError)}
-                  aria-describedby={zipError ? `${zipHintId} ${zipErrorId}` : zipHintId}
-                  onChange={(event) => {
-                    const nextVal = event.target.value;
-                    setZip(nextVal);
-                    if (zipError && /^\d{5}$/.test(nextVal.trim())) {
-                      setZipError("");
-                    }
-                  }}
-                />
-                <span id={zipHintId} className="caption-5 field-hint">
-                  Enter 5 digits such as 78704 or 10001. No information is submitted.
-                </span>
-                {zipError && (
-                  <p id={zipErrorId} className="caption-3 field-error" role="alert">
-                    <WarningCircleIcon size={15} />
-                    <span>{zipError}</span>
-                  </p>
-                )}
-              </div>
-
-              <button className="btn-primary button-sm repair-submit" type="submit">
-                <span>Preview request</span>
-                <ArrowRightIcon size={16} />
+              <button
+                className="demo-chip"
+                disabled={states[index] === 2}
+                onClick={() =>
+                  setStates(states.map((n, i) => (i === index ? n + 1 : n)))
+                }
+              >
+                {states[index] === 2 ? "Complete" : "Advance"}
               </button>
-            </form>
-          )}
-        </div>
+            </li>
+          ),
+        )}
+      </ul>
+      <button
+        className="btn-secondary button-sm"
+        onClick={() => setStates([0, 1])}
+      >
+        Reset board
+      </button>
+    </div>
+  );
+}
+export const demoTitles: Record<DemoKind, string> = {
+  workflow: "Enquiry workflow",
+  support: "Customer support assistant",
+  documents: "Document assistant",
+  website: "Business website",
+  access: "Access policy explorer",
+  board: "Operations board",
+};
+const descriptions: Record<DemoKind, string> = {
+  workflow: "Step through a rule-based handoff using a sample enquiry.",
+  support:
+    "Ask about the sample desk. Replies come from a fixed set of local answers.",
+  documents:
+    "Explore a short sample policy with prewritten, passage-linked answers.",
+  website:
+    "Try a workshop enquiry using sample information. The preview stays on this page.",
+  access: "Compare the actions available to each role in a sample policy.",
+  board:
+    "Move sample requests through review. Changes last for this session on the page.",
+};
+export function DemoScreen({ kind }: { kind: DemoKind }) {
+  return (
+    <div className="demo-screen">
+      <div className="demo-titlebar">
+        <span>
+          <GitBranchIcon size={16} /> Business workspace
+        </span>
+        <small>Local demo</small>
+      </div>
+      <div className="demo-inner">
+        <h3>{demoTitles[kind]}</h3>
+        <p className="demo-caption">{descriptions[kind]}</p>
+        {kind === "workflow" && <Workflow />}
+        {(kind === "support" || kind === "documents") && (
+          <AssistantDemo key={kind} documentMode={kind === "documents"} />
+        )}
+        {kind === "website" && <Website />}
+        {kind === "access" && <Access />}
+        {kind === "board" && <Board />}
       </div>
     </div>
   );

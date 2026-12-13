@@ -1,76 +1,74 @@
-import Link from "next/link";
 import Footer from "../../components/Footer";
 import Header from "../../components/Header";
-import { ArrowLeftIcon } from "../../components/Icons";
-import { company } from "../../lib/company";
+import { PageIntro } from "../../components/PageIntro";
+import { getContactChannels } from "../../lib/contact";
 import { pageMetadata } from "../../lib/seo";
-
-export const metadata = pageMetadata(
-  "/privacy",
-  "Privacy policy",
-  `Privacy information for ${company.name}, including how project briefs and browser demonstrations operate.`
-);
-
+const description =
+  "How the website handles project briefs, sample demonstrations and requests for its pages.";
+export const metadata = pageMetadata("/privacy", "Privacy Policy", description);
 export default function PrivacyPage() {
-  const contactText = company.email.trim() || "[Contact email to be added before launch]";
-
+  const { email } = getContactChannels();
   return (
     <>
-      <a className="skip button-sm" href="#main">
+      <a href="#main" className="skip button-sm">
         Skip to content
       </a>
       <Header />
-      <main id="main" tabIndex={-1} className="wrap section">
-        <article style={{ maxWidth: 680, display: "grid", gap: "var(--space-400)" }}>
-          <div>
-            <Link className="text-link button-sm" href="/">
-              <ArrowLeftIcon size={16} />
-              <span>Back to homepage</span>
-            </Link>
-            <h1 className="heading-2" style={{ marginTop: "var(--space-200)" }}>
-              Privacy policy
-            </h1>
-            <p className="caption-2" style={{ marginTop: "var(--space-100)", color: "var(--color-text-muted)" }}>
-              Status: Launch placeholder ready for final legal review by {company.name}.
-            </p>
-          </div>
-
-          <section style={{ display: "grid", gap: "var(--space-100)" }}>
-            <h2 className="heading-5">Information handled on this website</h2>
-            <p className="body-3" style={{ color: "var(--color-text-secondary)" }}>
-              This website presents studio services, practical guides and interactive concept
-              demonstrations. The concept previews for Oak &amp; Form, Hearth Home Care and
-              Patchdesk run locally in your browser using sample inputs and do not transmit
-              data to a server or third party.
+      <main id="main" tabIndex={-1} className="wrap company-main">
+        <PageIntro
+          label="Website information"
+          title="Privacy Policy"
+          description={description}
+        />
+        <div className="article-body">
+          <section>
+            <h2>Interactive demonstrations</h2>
+            <p>
+              The prototypes use sample records and local browser state.
+              Questions and example enquiries are processed in the page. Leaving
+              or reloading the page resets the demonstration.
             </p>
           </section>
-
-          <section style={{ display: "grid", gap: "var(--space-100)" }}>
-            <h2 className="heading-5">Project brief preparation</h2>
-            <p className="body-3" style={{ color: "var(--color-text-secondary)" }}>
-              When you fill in the project brief builder on the contact section, your notes
-              are formatted locally in your browser so you can download a text file or copy
-              them into your own email message. No form entries are stored on this website.
+          <section>
+            <h2>Project briefs</h2>
+            <p>
+              The brief builder formats the name, email, business details,
+              budget, timeline and description you enter in your browser.
+              Downloading creates a file on your device. Copying puts the text
+              on your clipboard. The form does not submit these details to a
+              company server.
             </p>
           </section>
-
-          <section style={{ display: "grid", gap: "var(--space-100)" }}>
-            <h2 className="heading-5">Cookies and analytics</h2>
-            <p className="body-3" style={{ color: "var(--color-text-secondary)" }}>
-              This portfolio site does not set advertising cookies or third party tracking
-              scripts. Standard server hosting logs may record technical request data when
-              deployed in production under [Hosting provider placeholder].
+          <section>
+            <h2>Sharing a brief</h2>
+            <p>
+              Where a company email or WhatsApp channel is configured, choosing
+              that action passes your brief to the selected app. Its provider
+              may process the text when the app opens. You decide whether to
+              send the message there.
             </p>
           </section>
-
-          <section style={{ display: "grid", gap: "var(--space-100)" }}>
-            <h2 className="heading-5">Privacy contact</h2>
-            <p className="body-3" style={{ color: "var(--color-text-secondary)" }}>
-              For questions about privacy or data handling once published, contact{" "}
-              {company.name} at {contactText} in [Jurisdiction placeholder].
+          <section>
+            <h2>Website requests</h2>
+            <p>
+              The site does not add advertising cookies or analytics scripts.
+              The hosting provider may process technical request information,
+              such as IP addresses and requested paths, to deliver the website.
             </p>
           </section>
-        </article>
+          {email && (
+            <section>
+              <h2>Privacy contact</h2>
+              <p>
+                Contact{" "}
+                <a className="inline-action" href={"mailto:" + email}>
+                  {email}
+                </a>{" "}
+                about how your information is handled.
+              </p>
+            </section>
+          )}
+        </div>
       </main>
       <Footer />
     </>

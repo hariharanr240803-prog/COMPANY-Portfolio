@@ -1,705 +1,346 @@
-/* Shared Demo & Form System (imported by interactive demos and BriefBuilder) */
-
-.demo-frame {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-2xl);
-  overflow: hidden;
-  min-width: 0;
+.demo-lab {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.56fr) minmax(0, 1.44fr);
+  gap: clamp(20px, 5vw, 80px);
+  align-items: start;
 }
-
-.demo-toolbar {
+.demo-picker {
+  display: grid;
+  gap: 4px;
+}
+.demo-picker button {
+  font: inherit;
+  text-align: left;
+  font-weight: 500;
+  color: #d3ddea;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #36465d;
+  padding: 18px 12px;
+  cursor: pointer;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-100);
-  padding: var(--space-100) var(--space-200);
-  background-color: var(--color-surface-muted);
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-text-primary);
+  gap: 8px;
 }
-
-.demo-toolbar-dark {
-  background-color: var(--color-surface-dark);
-  border-bottom-color: var(--color-border-dark);
-  color: var(--color-text-inverse);
+.demo-picker button[aria-pressed="true"] {
+  background: #253951;
+  border-radius: 9px;
+  color: white;
 }
-
-.demo-toolbar-brand {
+.demo-screen {
+  border-radius: 17px;
+  border: 1px solid #c5d0d7;
+  overflow: hidden;
+  background: white;
+  color: #162333;
+  text-align: left;
+  width: 100%;
+}
+.demo-screen button,
+.demo-screen input,
+.demo-screen select {
+  font-family: inherit;
+}
+.demo-titlebar,
+.mini-mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.demo-titlebar {
+  background: #edf2f5;
+  border-bottom: 1px solid #d4dee4;
+  padding: 12px 20px;
+}
+.demo-titlebar span {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: 8px;
 }
-
-.demo-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-50);
+.demo-titlebar small {
+  color: #39584a;
+  background: #dbeae1;
+  border-radius: 20px;
+  padding: 1px 9px;
 }
-
-.demo-dots span {
-  width: var(--space-75);
-  height: var(--space-75);
-  border-radius: var(--radius-full);
-  background-color: var(--color-border-strong);
-}
-
-.demo-toolbar-dark .demo-dots span {
-  background-color: var(--color-border-dark);
-}
-
-.demo-badge,
-.demo-badge-dark {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--space-50) var(--space-100);
-  border-radius: var(--radius-full);
-}
-
-.demo-badge {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  color: var(--color-text-secondary);
-}
-
-.demo-badge-dark {
-  background-color: var(--color-brand-secondary);
-  border: 1px solid var(--color-border-dark);
-  color: var(--color-text-inverse-muted);
-}
-
-/* Form Field Primitives */
-
-.field-group {
+.demo-inner {
+  padding: clamp(17px, 3vw, 32px);
   display: grid;
-  gap: var(--space-75);
-  min-width: 0;
+  gap: 12px;
 }
-
-.field-label {
-  color: var(--color-text-primary);
+.demo-inner > h3 {
+  font-size: 24px;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
 }
-
-.field-control {
+.demo-caption,
+.mini-services,
+.website-demo > p,
+.policy-source p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #52606d;
+}
+.demo-screen label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #304054;
+}
+.demo-screen input,
+.demo-screen select {
   width: 100%;
   min-width: 0;
-  min-height: 44px;
-  padding: var(--space-75) var(--space-100);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
-  color: var(--color-text-primary);
-  font-family: inherit;
-  transition:
-    border-color var(--duration-state) var(--ease-base),
-    background-color var(--duration-state) var(--ease-base);
+  border: 1px solid #aebbc7;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  background: white;
+  color: #19293d;
+  padding: 10px 12px;
 }
-
-.field-control:hover {
-  border-color: var(--color-brand-primary);
+.stage-list,
+.permission-list {
+  list-style: none;
+  padding: 0;
 }
-
-.field-control.is-invalid {
-  border-color: var(--color-error-border);
-  background-color: var(--color-error-surface);
-}
-
-.field-textarea {
-  min-height: 96px;
-  resize: vertical;
-}
-
-.field-hint {
-  color: var(--color-text-muted);
-}
-
-.field-error {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: var(--space-75);
-  color: var(--color-error);
-}
-
-.field-error .ph-icon {
-  margin-top: var(--space-25);
-}
-
-.demo-status-card {
-  padding: var(--space-200);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-success-border);
-  background-color: var(--color-success-surface);
-  color: var(--color-text-primary);
+.workflow-demo,
+.access-demo,
+.board-demo,
+.website-demo,
+.assistant-demo {
   display: grid;
-  gap: var(--space-75);
+  gap: 15px;
+  align-items: start;
 }
-
-.status-title {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-75);
-  color: var(--color-success);
-}
-
-/* Oak & Form Catalogue Demo */
-
-.catalogue-body {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-}
-
-.catalogue-media {
-  position: relative;
-  min-height: 320px;
-  aspect-ratio: 4 / 5;
-  background-color: var(--color-surface-warm);
-}
-
-.catalogue-media img {
-  object-fit: cover;
-}
-
-.media-pill {
-  position: absolute;
-  left: var(--space-200);
-  bottom: var(--space-200);
-  padding: var(--space-50) var(--space-100);
-  border-radius: var(--radius-full);
-  background-color: var(--color-surface-panel);
-  border: 1px solid var(--color-border);
-  color: var(--color-text-primary);
-}
-
-.catalogue-controls {
-  padding: var(--space-300);
-  display: grid;
-  gap: var(--space-200);
-  align-content: start;
-}
-
-.catalogue-tabs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-75);
-}
-
-.catalogue-tab {
-  min-height: 44px;
-  padding: var(--space-75) var(--space-100);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
-  color: var(--color-text-secondary);
-  font-family: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    background-color var(--duration-state) var(--ease-base),
-    border-color var(--duration-state) var(--ease-base),
-    color var(--duration-state) var(--ease-base),
-    transform var(--duration-state) var(--ease-base);
-}
-
-.catalogue-tab:hover {
-  background-color: var(--color-state-hover);
-  border-color: var(--color-brand-primary);
-}
-
-.catalogue-tab:active {
-  transform: scale(0.98);
-}
-
-.catalogue-tab.is-selected {
-  background-color: var(--color-state-selected);
-  border-color: var(--color-brand-primary);
-  color: var(--color-brand-primary);
-}
-
-.catalogue-meta {
-  padding: var(--space-200);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-bg);
-  display: grid;
-  gap: var(--space-50);
-}
-
-.catalogue-price-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-100);
-}
-
-.catalogue-price-row strong {
-  color: var(--color-text-primary);
-  font-variant-numeric: tabular-nums;
-}
-
-.catalogue-meta p {
-  color: var(--color-text-secondary);
-}
-
-.catalogue-stock {
-  color: var(--color-success);
-}
-
-.catalogue-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-100);
-}
-
-/* Hearth Home Care Repair Demo */
-
-.repair-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-}
-
-.house-photo {
-  position: relative;
-  min-height: 300px;
-  background-color: var(--color-surface-accent);
-}
-
-.house-photo img {
-  object-fit: cover;
-}
-
-.repair-fields {
-  padding: var(--space-300);
-  display: grid;
-  align-content: center;
-}
-
-.repair-form,
-.repair-summary {
-  display: grid;
-  gap: var(--space-200);
-}
-
-.repair-kicker {
-  color: var(--color-brand-primary);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: var(--space-50);
-}
-
-.repair-submit {
+.workflow-demo > button,
+.board-demo > button {
   justify-self: start;
 }
-
-.repair-summary-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-200);
-  padding: var(--space-200);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-bg);
+.stage-list {
+  display: flex;
+  gap: 0;
+  margin-top: 6px;
 }
-
-.repair-summary-list dt {
-  color: var(--color-text-muted);
-}
-
-.repair-summary-list dd {
-  margin-top: var(--space-25);
-  color: var(--color-text-primary);
-}
-
-/* Patchdesk Issue Triage Demo */
-
-.issue-workbench {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
-}
-
-.issue-list {
-  padding: var(--space-200);
-  background-color: var(--color-surface-accent);
-  border-right: 1px solid var(--color-border);
+.stage-list li {
+  flex: 1;
+  position: relative;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #485766;
   display: grid;
   align-content: start;
-  gap: var(--space-100);
+  gap: 7px;
+  padding-right: 5px;
 }
-
-.issue-list-heading {
-  color: var(--color-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding-inline: var(--space-50);
-}
-
-.issue-item-btn {
+.stage-list li::before {
+  content: "";
   width: 100%;
-  min-height: 44px;
-  padding: var(--space-200);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
-  color: var(--color-text-primary);
-  text-align: left;
-  font-family: inherit;
-  cursor: pointer;
-  display: grid;
-  gap: var(--space-75);
-  transition:
-    background-color var(--duration-state) var(--ease-base),
-    border-color var(--duration-state) var(--ease-base),
-    transform var(--duration-state) var(--ease-base);
+  height: 1px;
+  background: #cad6dd;
+  position: absolute;
+  top: 12px;
+  left: 0;
 }
-
-.issue-item-btn:hover {
-  border-color: var(--color-brand-primary);
-  background-color: var(--color-state-hover);
-}
-
-.issue-item-btn:active {
-  transform: scale(0.99);
-}
-
-.issue-item-btn.is-selected {
-  border-color: var(--color-brand-primary);
-  background-color: var(--color-state-selected);
-}
-
-.issue-item-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-100);
-}
-
-.issue-id {
-  color: var(--color-brand-primary);
-  font-variant-numeric: tabular-nums;
-}
-
-.issue-pill {
-  padding: var(--space-25) var(--space-75);
-  border-radius: var(--radius-full);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-bg);
-  color: var(--color-text-secondary);
-}
-
-.issue-pill.is-routed {
-  border-color: var(--color-success-border);
-  background-color: var(--color-success-surface);
-  color: var(--color-success);
-}
-
-.issue-item-meta {
-  color: var(--color-text-muted);
-}
-
-.issue-details {
-  padding: var(--space-300);
-  display: grid;
-  gap: var(--space-200);
-  align-content: start;
-}
-
-.issue-details-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-100);
-  color: var(--color-text-muted);
-}
-
-.issue-dl {
-  display: grid;
-  gap: var(--space-200);
-}
-
-.issue-dl div {
-  padding-top: var(--space-100);
-  border-top: 1px solid var(--color-border);
-  display: grid;
-  gap: var(--space-50);
-}
-
-.issue-dl dt {
-  color: var(--color-text-secondary);
-}
-
-.issue-dl dd {
-  color: var(--color-text-primary);
-}
-
-.issue-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-200);
-  padding-top: var(--space-100);
-}
-
-.issue-actions p {
-  color: var(--color-text-muted);
-}
-
-/* Workflow Demo */
-
-.workflow-demo {
-  background-color: var(--color-surface-accent);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-2xl);
-  padding: var(--space-400);
-  display: grid;
-  gap: var(--space-300);
-  scroll-margin-top: var(--space-900);
-}
-
-.workflow-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-200);
-}
-
-.workflow-header h3 {
-  margin-top: var(--space-75);
-}
-
-.workflow-steps {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-100);
-}
-
-.workflow-step-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-100);
-}
-
-.workflow-step-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-75);
-  min-height: 44px;
-  padding: var(--space-75) var(--space-200);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border-strong);
-  background-color: var(--color-surface);
-  color: var(--color-text-primary);
-  font-family: inherit;
-  cursor: pointer;
-  transition:
-    background-color var(--duration-state) var(--ease-base),
-    border-color var(--duration-state) var(--ease-base),
-    color var(--duration-state) var(--ease-base),
-    transform var(--duration-state) var(--ease-base);
-}
-
-.workflow-step-btn:hover {
-  border-color: var(--color-brand-primary);
-  background-color: var(--color-state-hover);
-}
-
-.workflow-step-btn:active {
-  transform: scale(0.98);
-}
-
-.workflow-step-btn.is-active {
-  background-color: var(--color-brand-primary);
-  border-color: var(--color-brand-primary);
-  color: var(--color-text-inverse);
-}
-
-.step-number {
-  opacity: 0.85;
-  font-variant-numeric: tabular-nums;
-}
-
-.workflow-connector {
-  color: var(--color-brand-primary);
-  display: inline-flex;
-}
-
-.connector-mobile {
+.stage-list li:last-child::before {
   display: none;
 }
-
-.workflow-panel {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-300);
+.stage-list span {
   display: grid;
-  gap: var(--space-200);
+  place-items: center;
+  position: relative;
+  background: #eaf0f5;
+  border: 1px solid #bdcbd9;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
 }
-
-.workflow-panel-head {
+.stage-list li[data-done="true"] span {
+  background: #325a49;
+  color: white;
+  border-color: #325a49;
+}
+.demo-output,
+.policy-source,
+.answer-bubble {
+  background: #eff4f1;
+  border: 1px solid #d8e1d9;
+  border-radius: 9px;
+  padding: 13px 16px;
+  font-size: 14px;
+}
+.demo-output b {
+  font-size: 12px;
+  color: #3f6050;
+}
+.chat-log {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+}
+.visitor-bubble {
+  justify-self: end;
+  background: #e5ecf6;
+  padding: 9px 12px;
+  border-radius: 10px 10px 0 10px;
+}
+.answer-bubble {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.demo-prompts,
+.ask-form {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  gap: 7px;
+}
+.demo-chip {
+  font-family: inherit;
+  border-radius: 20px;
+  padding: 5px 10px;
+  border: 1px solid #b7c6d2;
+  background: #fff;
+  font-size: 12px;
+  color: #334b66;
+  cursor: pointer;
+  min-height: 34px;
+}
+.ask-form {
+  flex-wrap: nowrap;
+}
+.ask-form input {
+  flex: 1;
+}
+.demo-screen button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.policy-source summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.policy-source p {
+  margin-top: 8px;
+}
+.website-demo {
+  gap: 12px;
+}
+.mini-mast {
+  border-bottom: 1px solid #d0d5c8;
+  padding-bottom: 6px;
+}
+.mini-mast span {
+  font-size: 11px;
+}
+.mini-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: center;
+  gap: 10px;
+  background: #ebe9d9;
+  border-radius: 8px;
+  padding: 18px;
+  color: #364b39;
+}
+.mini-hero h3 {
+  font:
+    500 clamp(23px, 3vw, 38px) / 1.04 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  color: #314833;
+  margin: 5px 0;
+}
+.mini-hero p,
+.mini-hero small {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.paper-art {
+  width: 100%;
+  height: 90px;
+  position: relative;
+}
+.paper-art i {
+  position: absolute;
+  width: 67%;
+  height: 82%;
+  border-radius: 50% 50% 4px 4px;
+  background: #91a28a;
+  bottom: 0;
+  right: 26%;
+  transform: rotate(-17deg);
+}
+.paper-art i:nth-child(2) {
+  right: 14%;
+  background: #637d65;
+  transform: rotate(0);
+}
+.paper-art i:nth-child(3) {
+  right: 0;
+  background: #c0b399;
+  transform: rotate(16deg);
+}
+.website-demo form {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  gap: 8px;
+  align-items: end;
+}
+.permission-list li {
+  display: flex;
   justify-content: space-between;
-  gap: var(--space-100);
-  color: var(--color-text-muted);
-}
-
-.workflow-stage-badge {
-  padding: var(--space-50) var(--space-100);
-  border-radius: var(--radius-full);
-  background-color: var(--color-surface-accent);
-  color: var(--color-brand-primary);
-}
-
-.workflow-quote {
-  color: var(--color-text-primary);
-}
-
-.workflow-detail {
-  color: var(--color-text-secondary);
-  max-width: 64ch;
-}
-
-.workflow-tags {
-  list-style: none;
-  padding: var(--space-0);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-75);
-}
-
-.workflow-tag {
-  padding: var(--space-50) var(--space-100);
-  border-radius: var(--radius-default);
-  background-color: var(--color-surface-muted);
-  color: var(--color-text-secondary);
-  border: 1px solid var(--color-border);
-}
-
-.workflow-review-actions {
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-200);
-  padding-top: var(--space-100);
-  border-top: 1px solid var(--color-border);
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #d2dce2;
+  font-size: 14px;
 }
-
-.workflow-approved-note {
-  color: var(--color-success);
+.permission-list span,
+.permission-list p {
+  font-size: 13px;
+  color: #466554;
 }
-
-/* Brief Builder Form */
-
-.brief-builder {
-  padding: var(--space-300);
-  border-radius: var(--radius-2xl);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
-  display: grid;
-  gap: var(--space-200);
-}
-
-.brief-builder-head {
-  display: grid;
-  gap: var(--space-50);
-}
-
-.brief-builder-head p {
-  color: var(--color-text-secondary);
-}
-
-.brief-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-200);
-}
-
-.brief-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-100);
-}
-
-@media (max-width: 768px) {
-  .catalogue-body,
-  .repair-layout,
-  .issue-workbench,
-  .brief-grid {
+@media (max-width: 760px) {
+  .demo-lab {
     grid-template-columns: 1fr;
   }
-
-  .catalogue-media {
-    min-height: 220px;
-    aspect-ratio: 4 / 3;
+  .demo-picker {
+    grid-template-columns: 1fr 1fr;
   }
-
-  .house-photo {
-    min-height: 220px;
-    aspect-ratio: 16 / 10;
+  .demo-picker button {
+    padding: 10px;
+    font-size: 14px;
   }
-
-  .issue-list {
-    border-right: 0;
-    border-bottom: 1px solid var(--color-border);
+  .website-demo form {
+    grid-template-columns: 1fr 1fr;
   }
-
-  .workflow-demo {
-    padding: var(--space-300);
+  .website-demo form button {
+    grid-column: 1/-1;
   }
-
-  .workflow-steps {
-    flex-direction: column;
-    align-items: stretch;
+}
+@media (max-width: 450px) {
+  .stage-list {
+    display: grid;
+    gap: 6px;
   }
-
-  .workflow-step-wrap {
-    flex-direction: column;
-    align-items: stretch;
+  .stage-list li {
+    display: flex;
+    align-items: center;
   }
-
-  .workflow-step-btn {
-    width: 100%;
-    justify-content: flex-start;
-  }
-
-  .workflow-connector {
-    justify-content: center;
-  }
-
-  .connector-desktop {
+  .stage-list li::before {
     display: none;
   }
-
-  .connector-mobile {
-    display: inline-flex;
-  }
-}
-
-@media (max-width: 480px) {
-  .catalogue-tabs,
-  .repair-summary-list {
-    grid-template-columns: 1fr;
-  }
-
-  .catalogue-controls,
-  .repair-fields,
-  .issue-details,
-  .workflow-demo,
-  .workflow-panel,
-  .brief-builder {
-    padding: var(--space-200);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .catalogue-tab:active,
-  .issue-item-btn:active,
-  .workflow-step-btn:active {
-    transform: none;
+  .demo-picker button svg {
+    display: none;
   }
 }

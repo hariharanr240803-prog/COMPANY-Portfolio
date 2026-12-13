@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { company } from "../lib/company";
+import { company, navigation } from "../lib/company";
 import { ArrowRightIcon, ArrowUpRightIcon } from "./Icons";
 
-export function Brand() {
+export function Brand({ onNavigate }: { onNavigate?: () => void } = {}) {
   const pathname = usePathname();
   return (
     <Link
+      onClick={onNavigate}
       className="brand title-2"
       href="/"
       aria-label={`${company.name} home`}
@@ -35,7 +36,9 @@ export function Brand() {
   );
 }
 
-export default function Header({ homepage = false }: { homepage?: boolean } = {}) {
+export default function Header({
+  homepage = false,
+}: { homepage?: boolean } = {}) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
@@ -45,6 +48,13 @@ export default function Header({ homepage = false }: { homepage?: boolean } = {}
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
+    const background = Array.from(
+      document.querySelectorAll<HTMLElement>("main, .site-footer, .skip"),
+    ).filter((element) => !element.inert);
+    background.forEach((element) => {
+      element.inert = true;
+    });
+
     const handleResize = () => {
       if (window.innerWidth > 860) {
         setOpen(false);
@@ -53,31 +63,17 @@ export default function Header({ homepage = false }: { homepage?: boolean } = {}
 
     window.addEventListener("resize", handleResize);
     return () => {
+      background.forEach((element) => {
+        element.inert = false;
+      });
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("resize", handleResize);
     };
   }, [open]);
 
-  const navItems = homepage
-    ? [
-        { label: "Services", href: "#services", routeMatch: "/services" },
-        { label: "Work", href: "#work", routeMatch: "/work" },
-        { label: "Insights", href: "/insights", routeMatch: "/insights" },
-        { label: "About", href: "#about", routeMatch: "/#about" },
-      ]
-    : [
-        { label: "Services", href: "/services", routeMatch: "/services" },
-        { label: "Work", href: "/work", routeMatch: "/work" },
-        { label: "Insights", href: "/insights", routeMatch: "/insights" },
-        { label: "About", href: "/#about", routeMatch: "/#about" },
-      ];
-
-  const contactHref = homepage ? "#contact" : "/#contact";
-
-  const isRouteActive = (routeMatch: string) => {
-    if (routeMatch.startsWith("/#")) return false;
-    return pathname === routeMatch || pathname.startsWith(`${routeMatch}/`);
-  };
+  const contactHref = homepage ? "#contact" : "/contact";
+  const isRouteActive = (href: string) =>
+    pathname === href || pathname.startsWith(href + "/");
 
   return (
     <div
@@ -91,10 +87,10 @@ export default function Header({ homepage = false }: { homepage?: boolean } = {}
       <header className="site-header">
         <div className="wrap">
           <div className="header-bar">
-            <Brand />
+            <Brand onNavigate={() => setOpen(false)} />
             <nav className="desktop-nav" aria-label="Main navigation">
-              {navItems.map((item) => {
-                const active = isRouteActive(item.routeMatch);
+              {navigation.map((item) => {
+                const active = isRouteActive(item.href);
                 return (
                   <Link
                     key={item.label}
@@ -106,8 +102,11 @@ export default function Header({ homepage = false }: { homepage?: boolean } = {}
                   </Link>
                 );
               })}
-              <Link className="btn-primary button-sm nav-cta" href={contactHref}>
-                <span>Contact</span>
+              <Link
+                className="btn-primary button-sm nav-cta"
+                href={contactHref}
+              >
+                <span>Start a Project</span>
                 <ArrowUpRightIcon size={16} />
               </Link>
             </nav>
@@ -118,7 +117,9 @@ export default function Header({ homepage = false }: { homepage?: boolean } = {}
               className="menu-toggle button-sm"
               aria-expanded={open}
               aria-controls="mobile-navigation"
-              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+              aria-label={
+                open ? "Close navigation menu" : "Open navigation menu"
+              }
               onClick={() => setOpen((prev) => !prev)}
             >
               <span>{open ? "Close" : "Menu"}</span>
@@ -138,8 +139,8 @@ export default function Header({ homepage = false }: { homepage?: boolean } = {}
         aria-hidden={!open}
       >
         <nav className="mobile-drawer-nav" aria-label="Mobile navigation">
-          {navItems.map((item, index) => {
-            const active = isRouteActive(item.routeMatch);
+          {navigation.map((item, index) => {
+            const active = isRouteActive(item.href);
             const delayMs = open ? Math.min(index * 60, 360) : 0;
             return (
               <Link
@@ -161,11 +162,11 @@ export default function Header({ homepage = false }: { homepage?: boolean } = {}
             href={contactHref}
             tabIndex={open ? 0 : -1}
             style={{
-              transitionDelay: `${open ? Math.min(navItems.length * 60, 360) : 0}ms`,
+              transitionDelay: `${open ? Math.min(navigation.length * 60, 360) : 0}ms`,
             }}
             onClick={() => setOpen(false)}
           >
-            <span>Discuss your project</span>
+            <span>Start a Project</span>
             <ArrowUpRightIcon size={18} />
           </Link>
         </nav>
