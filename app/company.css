@@ -315,6 +315,14 @@
   flex-wrap: wrap;
   gap: 9px;
 }
+.brief-builder [role="status"][data-state="error"] {
+  background: #fff0ec;
+  color: #872b1c;
+}
+.brief-builder [role="status"][data-state="saving"] {
+  background: #edf3ff;
+  color: #203b69;
+}
 .brief-builder [role="status"]:empty {
   display: none;
 }

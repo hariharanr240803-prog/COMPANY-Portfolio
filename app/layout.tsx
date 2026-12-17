@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/manrope";
 import { company } from "../lib/company";
 import { pageMetadata, parsedSiteUrl } from "../lib/seo";
 import "./globals.css";
 import "./company.css";
 import "./refinement.css";
+import "./motion.css";
+import "./title-background.css";
+import { PageReveals } from "../components/RevealSection";
 
 const defaultTitle = `Software development, AI and automation | ${company.name}`;
 const defaultDescription =
@@ -23,8 +27,11 @@ export default function Layout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={GeistSans.variable}>
-      <body className={GeistSans.className}>{children}</body>
+    <html lang="en">
+      <body>
+        {children}
+        <PageReveals />
+      </body>
     </html>
   );
 }

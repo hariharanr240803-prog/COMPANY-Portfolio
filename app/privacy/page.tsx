@@ -35,8 +35,9 @@ export default function PrivacyPage() {
               The brief builder formats the name, email, business details,
               budget, timeline and description you enter in your browser.
               Downloading creates a file on your device. Copying puts the text
-              on your clipboard. The form does not submit these details to a
-              company server.
+              on your clipboard. Choosing Submit enquiry sends these details to
+              our server, where we store them to review your project and
+              respond to you.
             </p>
           </section>
           <section>

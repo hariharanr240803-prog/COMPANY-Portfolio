@@ -8,6 +8,7 @@ import { ArrowRightIcon, ArrowUpRightIcon } from "./Icons";
 
 export function Brand({ onNavigate }: { onNavigate?: () => void } = {}) {
   const pathname = usePathname();
+  const [first, ...rest] = company.name.split(" ");
   return (
     <Link
       onClick={onNavigate}
@@ -31,7 +32,9 @@ export function Brand({ onNavigate }: { onNavigate?: () => void } = {}) {
           <path d="M2 10 13 4v9L2 19zm13-7 11-1v9l-11 6zM6 21l11-6v9L6 30zm13-7 11-6v9l-11 7z" />
         </svg>
       )}
-      <span>{company.name}</span>
+      <span className="wordmark">
+        <strong>{first}</strong>{rest.length > 0 && " " + rest.join(" ")}
+      </span>
     </Link>
   );
 }

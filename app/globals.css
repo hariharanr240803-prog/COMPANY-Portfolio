@@ -70,7 +70,7 @@
   --duration-reveal: 650ms;
 
   /* Typography */
-  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, sans-serif;
 
   /* Layout */
   --container-max: 1280px;
@@ -575,6 +575,23 @@ main.section {
   box-shadow: 0 4px 20px rgba(21, 30, 43, 0.06);
 }
 
+h1, h2, h3, h4, h5, h6, .brand {
+  font-family: "Manrope Variable", var(--font-sans);
+}
+
+button, input, select, textarea, label, nav {
+  font-family: var(--font-sans);
+}
+
+.brand .wordmark {
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.wordmark strong {
+  font-weight: 700;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -791,23 +808,6 @@ main.section {
 }
 
 /* =========================================================
-   Scroll Reveal Utility (B7: IntersectionObserver + Base Curve)
-   ========================================================= */
-
-.reveal-block[data-ready="true"] {
-  opacity: 0;
-  transform: translateY(var(--space-400));
-  transition:
-    opacity var(--duration-reveal) var(--ease-base),
-    transform var(--duration-reveal) var(--ease-base);
-}
-
-.reveal-block[data-ready="true"][data-visible="true"] {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* =========================================================
    Shared Footer
    ========================================================= */
 
@@ -876,12 +876,6 @@ main.section {
     scroll-behavior: auto;
   }
 
-  .reveal-block,
-  .reveal-block[data-ready="true"] {
-    opacity: 1;
-    transform: none;
-    transition: opacity var(--duration-state) var(--ease-base);
-  }
 
   .mobile-drawer-link {
     transform: none;

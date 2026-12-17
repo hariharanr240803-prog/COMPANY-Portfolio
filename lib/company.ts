@@ -1,5 +1,5 @@
 export const company = {
-  name: process.env.NEXT_PUBLIC_COMPANY_NAME?.trim() || "[Company Name]",
+  name: process.env.NEXT_PUBLIC_COMPANY_NAME?.trim() || "DONYM TECH",
   domain: "",
   logo: "",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",

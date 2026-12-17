@@ -2,12 +2,8 @@ import Link from "next/link";
 import Header from "../components/Header";
 import IndustryShowcase from "../components/IndustryShowcase";
 import Footer from "../components/Footer";
-import {
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  ShieldCheckIcon,
-} from "../components/Icons";
-import WorkflowPreview from "../components/WorkflowPreview";
+import { ArrowRightIcon, ArrowUpRightIcon } from "../components/Icons";
+import PreviewStrip from "../components/PreviewStrip";
 import ServicesShowcase from "../components/ServicesShowcase";
 import HomepageDemos from "../components/HomepageDemos";
 import ProjectGallery from "../components/ProjectGallery";
@@ -38,50 +34,25 @@ export default function Home() {
       </a>
       <Header homepage />
       <main id="main" tabIndex={-1}>
-        <section className="business-hero" aria-labelledby="hero-title">
-          <div className="business-copy">
-            <p className="business-eyebrow">
-              Software development　•　AI　•　Automation
-            </p>
-            <h1 id="hero-title">
-              Make your
-              <br />
-              business
-              <br />
-              <em>work smarter.</em>
-            </h1>
-            <p className="business-lead">
-              We build thoughtful websites, practical AI assistants and custom
-              software that take busywork off your plate.
-            </p>
-            <div className="business-actions">
-              <Link className="btn-primary" href="#contact">
-                Discuss your project <ArrowUpRightIcon />
-              </Link>
-              <Link href="/work">
-                Explore our work <ArrowRightIcon />
-              </Link>
-            </div>
-            <ul className="business-principles">
-              <li>
-                <svg viewBox="0 0 32 32" aria-hidden="true">
-                  <path d="m8 9-7 7 7 7m16-14 7 7-7 7M20 5l-8 22" />
-                </svg>
-                Custom-built solutions
-              </li>
-              <li>
-                <ShieldCheckIcon />
-                Clear communication
-              </li>
-              <li>
-                <svg viewBox="0 0 32 32" aria-hidden="true">
-                  <path d="M19 2 5 19h10l-2 11 14-18H17z" />
-                </svg>
-                Built for real businesses
-              </li>
-            </ul>
+        <section className="studio-hero" aria-labelledby="hero-title">
+          <h1 id="hero-title">
+            Software that moves{" "}<br />work <em>forward.</em>
+          </h1>
+          <PreviewStrip />
+          <p>We build websites, web applications and <span>AI-assisted</span> workflows for small businesses.</p>
+          <div className="studio-actions">
+            <Link className="studio-primary" href="#contact">
+              Discuss your project <ArrowUpRightIcon size={19} />
+            </Link>
+            <Link href="/work">Explore our work <ArrowRightIcon size={18} /></Link>
           </div>
-          <WorkflowPreview />
+        </section>
+        <section className="wrap band" id="work">
+          <header className="studio-heading">
+            <h2>Selected work<em>.</em></h2>
+            <Link href="/work">View all projects <ArrowUpRightIcon size={18} /></Link>
+          </header>
+          <ProjectGallery featured />
         </section>
         <ServicesShowcase />
         <section className="dark-band" id="solutions">
@@ -93,17 +64,6 @@ export default function Home() {
             />
             <HomepageDemos />
           </div>
-        </section>
-        <section className="wrap band" id="work">
-          <SectionIntro
-            label="Featured projects"
-            title="Selected work and digital experiences."
-            text="Explore the design decisions behind our working concepts."
-          />
-          <ProjectGallery featured />
-          <Link className="inline-action section-end" href="/work">
-            View all projects <ArrowRightIcon size={16} />
-          </Link>
         </section>
         <IndustryShowcase />
         <section className="wrap band technology-section" id="technology">
@@ -127,8 +87,9 @@ export default function Home() {
         <section className="wrap band editorial-split" id="about">
           <div>
             <SectionIntro
-              label="Why choose us"
+              label="Our team"
               title="Technology built around your business."
+              text="We’re a four-person software team working with small businesses in India and abroad."
             />
             <Link className="inline-action" href="/about">
               About the company <ArrowRightIcon size={16} />
@@ -152,8 +113,8 @@ export default function Home() {
         </section>
         <section className="wrap band editorial-split" id="contact">
           <SectionIntro
-            label="Start a project"
-            title="Have an idea? Let's build something useful."
+            label="Prepare your project brief"
+            title="Tell us what you want to build"
             text="Tell us about your business and what you want to achieve. Your brief is a starting point for exploring the right digital solution."
           />
           <BriefBuilder />

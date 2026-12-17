@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { company } from "../lib/company";
 import { getContactChannels } from "../lib/contact";
 import { services } from "../lib/services";
@@ -16,11 +16,14 @@ const fields = [
 ];
 export default function BriefBuilder() {
   const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const submissionId = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
   const channels = getContactChannels();
   async function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status === "saving") return;
     const form = event.currentTarget;
     const data = new FormData(form);
     const brief = [
@@ -35,6 +38,38 @@ export default function BriefBuilder() {
     const button = (event.nativeEvent as SubmitEvent)
       .submitter as HTMLButtonElement | null;
     const action = button?.value;
+    if (action === "submit") {
+      setStatus("saving");
+      setMessage("Submitting your enquiry...");
+      try {
+        // Keep this ID for an unchanged retry if the acknowledgement is lost.
+        const id = submissionId.current ??= crypto.randomUUID();
+        const [name, email, company, service, budget, timeline, details] =
+          fields.map(label => String(data.get(label) ?? "").trim());
+        const response = await fetch("/api/enquiries", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id, name, email, company, service, budget, timeline, details }),
+          signal: AbortSignal.timeout(12000),
+        });
+        const result = await response.json();
+        if (response.status === 422) {
+          setStatus("error");
+          setMessage(result.error);
+          return;
+        }
+        if (!response.ok || result.id !== id) throw new Error("Save unconfirmed");
+        form.reset();
+        submissionId.current = null;
+        setStatus("saved");
+        setMessage("Thank you. Your project enquiry has been saved.");
+      } catch {
+        setStatus("error");
+        setMessage("We couldn't confirm the save. Your details are still here. Please try again.");
+      }
+      return;
+    }
+    setStatus("idle");
     if (action === "copy") {
       try {
         await navigator.clipboard.writeText(brief);
@@ -77,18 +112,22 @@ export default function BriefBuilder() {
     <form
       className="brief-builder"
       onSubmit={prepare}
-      onChange={() => setMessage("")}
+      onChange={() => {
+        submissionId.current = null;
+        setStatus("idle");
+        setMessage("");
+      }}
     >
       <p>
-        Prepare a brief to download or copy. Your details stay in this browser
-        until you choose to share them.
+        Submit your enquiry to save it with us, or download or copy your brief
+        without sending it.
       </p>
       <noscript>
         <a className="inline-action" href="/project-brief.txt" download>
           Download a blank project brief
         </a>
       </noscript>
-      <fieldset disabled={!ready} className="brief-fields">
+      <fieldset disabled={!ready || status === "saving"} className="brief-fields">
         <legend className="visually-hidden">Project details</legend>
         <div className="brief-grid">
           <label>
@@ -163,7 +202,10 @@ export default function BriefBuilder() {
           />
         </label>
         <div className="brief-actions">
-          <button className="btn-primary button-sm" value="download">
+          <button className="btn-primary button-sm" type="submit" value="submit">
+            {status === "saving" ? "Submitting..." : "Submit enquiry"}
+          </button>
+          <button className="btn-secondary button-sm" value="download">
             <DownloadSimpleIcon size={16} /> Download brief
           </button>
           <button className="btn-secondary button-sm" value="copy">
@@ -181,7 +223,7 @@ export default function BriefBuilder() {
           )}
         </div>
       </fieldset>
-      <p role="status">{message}</p>
+      <p role="status" data-state={status}>{message}</p>
     </form>
   );
 }

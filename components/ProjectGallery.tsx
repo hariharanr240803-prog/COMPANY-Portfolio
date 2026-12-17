@@ -21,9 +21,9 @@ export default function ProjectGallery({
       ? projects
       : projects.filter((project) => project.category === category);
   const Heading = featured ? "h3" : "h2";
-  const visible = featured ? filtered.slice(0, 3) : filtered;
+
   return (
-    <div className={featured ? "gallery gallery-featured" : "gallery"}>
+    <div className={featured ? "gallery studio-gallery" : "gallery"}>
       <div
         className="filter-bar"
         role="group"
@@ -39,8 +39,30 @@ export default function ProjectGallery({
           </button>
         ))}
       </div>
-      <div className="project-grid" aria-live="polite">
-        {visible.map((project) => (
+      <div className={featured ? "work-files" : "project-grid"} aria-live="polite">
+        {filtered.map((project) => featured ? (
+          <article className="work-file" key={project.slug} data-kind={project.demo}>
+            <Link className="file-art" href={"/work/" + project.slug}
+              aria-label={"Read the " + project.title + " case study"}>
+              <div className="file-stack">
+                <Image src={project.screenshot} alt={project.alt} width={840} height={520}
+                  sizes="(max-width: 760px) 80vw, 40vw" />
+                <span className="file-tab">{project.category}</span>
+              </div>
+            </Link>
+            <div className="file-info">
+              <div>
+                <small>{project.kind}</small>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+              </div>
+              <Link href={project.liveUrl || "/work/" + project.slug}
+                aria-label={"Try demo: " + project.title}>
+                Try demo <ArrowUpRightIcon size={16} />
+              </Link>
+            </div>
+          </article>
+        ) : (
           <article className="project-card" key={project.slug}>
             <Link
               href={"/work/" + project.slug}

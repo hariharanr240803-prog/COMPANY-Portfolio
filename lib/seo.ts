@@ -41,7 +41,9 @@ export function pageMetadata(
     : undefined;
 
   return {
-    title,
+    title: path === "/" || path === "/404"
+      ? { absolute: `${title} | ${company.name}` }
+      : title,
     description,
     ...(canonicalUrl ? { alternates: { canonical: canonicalUrl } } : {}),
     robots: isPreview

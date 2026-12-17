@@ -1,0 +1,360 @@
+/* Shared motion. Native page rendering and focus never wait on the observer. */
+:root {
+  --enter-time: 360ms;
+  --enter-step: 55ms;
+  --feedback-time: 210ms;
+}
+
+@keyframes portfolio-rise {
+  from { opacity: var(--enter-opacity, 0); translate: 0 var(--enter-distance, 10px); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main h1, .inner-title > p, main h1 + p, .studio-hero > p,
+  .studio-actions, .preview-strip, [data-enter] {
+    animation: portfolio-rise var(--enter-time) var(--ease-base) backwards;
+    animation-delay: calc(var(--enter-order, 0) * var(--enter-step));
+  }
+  .inner-title > p:last-child, main h1 + p, .studio-hero > p { --enter-order: 1; }
+  .studio-actions { --enter-order: 2; }
+  .preview-strip {
+    --enter-distance: 18px;
+    --enter-order: 1;
+    animation-duration: calc(var(--enter-time) * 1.5);
+  }
+  [data-enter="in-place"] {
+    --enter-opacity: .8;
+    --enter-distance: 6px;
+  }
+  :is([data-enter], .studio-actions, .preview-strip):focus-within { opacity: 1 !important; translate: none !important; }
+
+  body .project-shot img, .file-stack img, .case-image {
+    transition: transform var(--enter-time) var(--ease-base);
+  }
+  body .project-card:is(:hover,:focus-within) .project-shot img { transform: translateY(-4px); }
+  .work-file:focus-within .file-stack img { transform: translateY(-7%); }
+  .case-image:hover { transform: translateY(-3px); }
+
+  :is(.service-line, .service-tile a, .inner-actions a) svg,
+  .detail-layout aside .inline-action, .inner-actions .inline-action {
+    transition: translate var(--feedback-time) var(--ease-base);
+  }
+  :is(.service-line, .service-tile a, .inner-actions a):is(:hover,:focus-visible) svg {
+    translate: 2px -2px;
+  }
+  :is(.detail-layout aside, .inner-actions) .inline-action:is(:hover,:focus-visible) {
+    translate: 3px 0;
+  }
+
+  body .faq-list summary svg { transition-duration: var(--enter-time); }
+  body .faq-list details[open] p { animation-duration: var(--enter-time); }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .faq-list details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      height: 0;
+      opacity: 0;
+      transition: height var(--enter-time) var(--ease-base),
+        opacity var(--feedback-time) var(--ease-base),
+        content-visibility var(--enter-time) allow-discrete;
+    }
+    .faq-list details[open]::details-content { height: auto; opacity: 1; }
+    body .faq-list details[open] p { animation: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .project-shot:hover img, body .service-tile:hover, body .demo-picker button:hover {
+    transform: none;
+  }
+  body:has(.studio-hero) .tagline-word.is-dimmed { opacity: 1; }
+  body *, body *::before, body *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* A soft pool of light travels once behind each section, then settles. */
+[data-sweep] {
+  position: relative;
+  isolation: isolate;
+  --light: .14;
+}
+:is(#services, #work, .services-grid, .gallery)[data-sweep] { --light: .24; }
+:is(#solutions, #contact, .site-footer)[data-sweep] { --light: .09; }
+[data-sweep]::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  height: min(100%, 620px);
+  border-radius: inherit;
+  background: radial-gradient(ellipse closest-side, #e7ff25, transparent);
+  opacity: var(--light);
+  mask-image: linear-gradient(90deg,transparent,black 18% 82%,transparent);
+}
+.site-footer[data-sweep]::before {
+  height: 100%;
+  --light: .11;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-sweep]::before {
+    animation: section-light 1.8s var(--ease-base) both;
+  }
+  :is(#contact, .contact-form-wrap)[data-enter] {
+    animation-name: panel-in;
+    animation-delay: 0s;
+  }
+}
+@keyframes section-light {
+  from { opacity: 0; transform: translateX(-28%) scaleX(.46); }
+  38% { opacity: var(--light); }
+  to { opacity: calc(var(--light) * .42); transform: translateX(17%) scaleX(.65); }
+}
+@keyframes panel-in {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}
+
+/* Move a concentrated light down the exposed edge, even on a slow scroll. */
+@keyframes edge-pass {
+  from { transform: translateY(-72px) scaleY(.65); opacity: .12; }
+  42% { opacity: var(--peak, .62); }
+  to { transform: translateY(140px) scaleY(1); opacity: var(--light); }
+}
+@keyframes preview-settle {
+  from { translate: 0 17%; scale: .91; }
+  to { translate: 0 0; scale: 1; }
+}
+@keyframes footer-pass {
+  from { transform: translateX(-30%) skewX(-22deg); opacity: .1; }
+  40% { opacity: .28; }
+  to { transform: translateX(30%) skewX(-22deg); opacity: .065; }
+}
+.site-footer[data-sweep]::before {
+  height: min(100%, 390px);
+  background:
+    radial-gradient(ellipse 9% 62% at 50% 25%, #e7ff25, transparent),
+    radial-gradient(ellipse 32% 58% at 48% 31%, #c5fa4cb3, transparent);
+  mask-image: linear-gradient(transparent, black 23%);
+}
+.studio-hero ~ [data-sweep]::before,
+.studio-hero ~ section .sector-inner[data-sweep]::before {
+  height: min(60%, 385px);
+  mask-image: linear-gradient(90deg, black 92%, transparent);
+  background:
+    radial-gradient(ellipse 10% 44% at 98% 42%, #00584038, transparent),
+    radial-gradient(ellipse clamp(105px, 18vw, 300px) 49% at 93% 50%, #e7ff25, transparent);
+
+}
+.studio-hero ~ :is(#services, #about, .warm-band, #contact)[data-sweep]::before {
+  scale: -1 1;
+}
+.studio-hero ~ :is(#solutions, #contact)[data-sweep] { --peak: .29; }
+@media (prefers-reduced-motion: no-preference) {
+  .studio-hero { --enter-opacity: .74; --enter-step: 105ms; --enter-distance: 14px; }
+  .work-file[data-enter] {
+    --enter-distance: 42px;
+    --enter-opacity: .64;
+    animation-duration: 540ms;
+    animation-delay: 0ms;
+  }
+  .work-file[data-enter] .file-stack img {
+    animation: preview-settle 660ms var(--ease-base) 150ms backwards;
+  }
+  .work-file:focus-within .file-stack img { translate: none !important; scale: none !important; }
+  .service-line[data-enter], .process-list li[data-enter] {
+    --enter-step: 80ms;
+    --enter-distance: 16px;
+    --enter-opacity: .64;
+  }
+  .service-line[data-enter]:nth-of-type(3n + 2) { animation-delay: var(--enter-step); }
+  .service-line[data-enter]:nth-of-type(3n) { animation-delay: calc(2 * var(--enter-step)); }
+  .faq-list { --enter-time: 265ms; }
+
+  .studio-hero ~ [data-sweep]::before,
+  .studio-hero ~ section .sector-inner[data-sweep]::before {
+    animation: edge-pass 1.55s ease-in-out both;
+  }
+  .site-footer[data-sweep]::before {
+    animation: footer-pass 1.5s ease-in-out both;
+  }
+  .footer-layout > [data-enter], .footer-meta > [data-enter] {
+    --enter-opacity: .55;
+    --enter-distance: 9px;
+    animation-delay: 145ms;
+  }
+  .footer-layout > [data-enter]:nth-child(2) { animation-delay: 235ms; }
+  .footer-layout > [data-enter]:nth-child(3) { animation-delay: 325ms; }
+  .footer-meta > [data-enter] { animation-delay: 405ms; }
+  .footer-meta > .footer-legal[data-enter] { animation-delay: 465ms; }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .studio-hero { --enter-step: 55ms; --enter-distance: 6px; }
+  .preview-strip { --enter-distance: 8px; }
+  .work-file[data-enter], .service-line[data-enter], .process-list li[data-enter] {
+    --enter-distance: 7px;
+    --enter-step: 45ms;
+    animation-duration: 310ms;
+  }
+  .work-file[data-enter] { --enter-distance: 20px; animation-duration: 410ms; }
+  .work-file[data-enter] .file-stack img { animation: preview-settle 310ms var(--ease-base) 65ms backwards; }
+  .site-footer[data-sweep]::before { animation-duration: 1.2s; }
+  .footer-layout > [data-enter], .footer-meta > [data-enter] {
+    --enter-distance: 5px;
+    animation-delay: 50ms;
+  }
+  .footer-layout > [data-enter]:nth-child(2) { animation-delay: 75ms; }
+  .footer-layout > [data-enter]:nth-child(3) { animation-delay: 140ms; }
+  .footer-meta > [data-enter] { animation-delay: 175ms; }
+  .footer-meta > .footer-legal[data-enter] { animation-delay: 220ms; }
+}
+
+/* Fan the software previews into place without taking over the scrollbar. */
+@keyframes reel-arrive {
+  from { transform: perspective(850px) translateY(22%) rotateX(18deg) scale(.89); opacity: .45; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes unfold-sheet {
+  from { transform: translateY(12%) rotate(0); }
+}
+@keyframes reel-exit {
+  to { translate: 0 -12%; scale: .965; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio-hero .scene {
+    --beat: 65ms;
+    animation: reel-arrive 700ms cubic-bezier(.19,.78,.23,1) calc(105ms + var(--slot, 0) * var(--beat)) backwards;
+  }
+  @supports (animation-timeline: view(inline)) {
+    .studio-hero .scene {
+      animation-name: reel-arrive, arc;
+      animation-duration: 700ms, auto;
+      animation-delay: calc(105ms + var(--slot, 0) * var(--beat)), 0s;
+      animation-timing-function: cubic-bezier(.19,.78,.23,1), linear;
+      animation-fill-mode: backwards, both;
+      animation-timeline: auto, view(inline);
+    }
+  }
+  .studio-hero .scene:nth-child(2) { --slot: 1; }
+  .studio-hero .scene:nth-child(3) { --slot: 2; }
+  .studio-hero .scene:nth-child(4) { --slot: 3; }
+  .studio-hero .scene:nth-child(n+5) { --slot: 4; }
+  .studio-hero .scene > :first-child { transition: scale .45s var(--ease-base); }
+  @media (hover:hover) {
+    .studio-hero .scene:hover > :first-child { scale: 1.06; }
+  }
+  #work .work-file[data-enter] .file-stack::before,
+  #work .work-file[data-enter] .file-stack::after {
+    animation: unfold-sheet 760ms var(--ease-base) 105ms backwards;
+  }
+  @media (min-width: 761px) {
+    @supports (animation-timeline: view()) {
+      .studio-hero .preview-strip { view-timeline: --strip; }
+      .studio-hero .reel-view {
+        animation: reel-exit linear both;
+        animation-timeline: --strip;
+        animation-range: exit 0% exit 100%;
+      }
+    }
+  }
+  @media (max-width: 760px) {
+    .studio-hero .scene { --beat: 42ms; animation-duration: 470ms, auto; }
+  }
+}
+
+/* The homepage ribbons follow the full section, including long lists of projects. */
+@keyframes follow-section {
+  0% { background-position: center 0%; opacity: 0; }
+  16%, 80% { opacity: var(--ribbon-strength, .72); }
+  100% { background-position: center 100%; opacity: 0; }
+}
+@keyframes folder-depth {
+  from { scale: .88; rotate: var(--tilt, -4deg); }
+  to { scale: 1; rotate: 0deg; }
+}
+@keyframes footer-ribbon {
+  from { transform: translateX(-22%) scaleY(.55); opacity: 0; }
+  45% { opacity: .64; }
+  to { transform: translateX(0) scaleY(1); opacity: .23; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio-hero ~ section [data-enter]:not(.work-file) {
+    --enter-distance: 22px;
+    --enter-opacity: .48;
+    animation-duration: 560ms;
+  }
+  .studio-hero ~ section :is(.demo-lab,details)[data-enter] {
+    --enter-distance: 10px;
+    animation-duration: 380ms;
+  }
+  .studio-hero ~ #contact[data-enter] { animation-duration: 620ms; }
+  .studio-hero ~ #work .work-file:nth-child(even) { --tilt: 4deg; }
+  .studio-hero ~ #work .work-file[data-enter] .file-stack {
+    animation: folder-depth 720ms var(--ease-base) backwards;
+  }
+  .studio-hero ~ #work .work-file:focus-within .file-stack { animation: none; }
+
+  @supports (animation-timeline: view()) {
+    .studio-hero ~ section[data-sweep],
+    .studio-hero ~ section .sector-inner[data-sweep] {
+      view-timeline: --section-travel;
+      --gutter: 0px;
+    }
+    .studio-hero ~ section.wrap[data-sweep]:not(#contact),
+    .studio-hero ~ section .sector-inner[data-sweep] {
+      --gutter: calc(50% - 50vw);
+    }
+    .studio-hero ~ section[data-sweep]::after,
+    .studio-hero ~ section .sector-inner[data-sweep]::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: -1;
+      inset: 0 auto 0 var(--gutter);
+      width: min(21vw, 360px);
+      background: url("/hero-silk.svg") center / 100% min(100%, 500px) no-repeat;
+      mask-image: linear-gradient(90deg, black, transparent 93%);
+      animation: follow-section linear both;
+      animation-timeline: --section-travel;
+    }
+    .studio-hero ~ :is(#services, #about, .warm-band, #contact)[data-sweep]::after {
+      left: auto;
+      right: var(--gutter);
+      scale: -1 1;
+    }
+    .studio-hero ~ :is(#contact, #solutions)[data-sweep] { --ribbon-strength: .28; }
+  }
+
+  body:has(.studio-hero) .site-footer[data-sweep]::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(43vw, 730px);
+    z-index: -1;
+    pointer-events: none;
+    background: url("/hero-silk.svg") center / 100% 100% no-repeat;
+    mask-image: linear-gradient(90deg, black, transparent 96%);
+    scale: -1 1;
+    animation: footer-ribbon 1.65s var(--ease-base) both;
+  }
+  body:has(.studio-hero) .site-footer [data-enter] {
+    --enter-distance: 24px;
+    --enter-opacity: .38;
+    animation-duration: 620ms;
+  }
+  @media (max-width: 760px) {
+    .studio-hero ~ section [data-enter]:not(.work-file),
+    body:has(.studio-hero) .site-footer [data-enter] {
+      --enter-distance: 12px;
+      animation-duration: 410ms;
+    }
+    .studio-hero ~ section[data-sweep], .studio-hero ~ section .sector-inner[data-sweep] {
+      --ribbon-strength: .4;
+    }
+  }
+}
